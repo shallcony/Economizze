@@ -17,52 +17,52 @@ export default class TabMain extends React.Component {
 		loadedSales: false,
 	}
 
-	constructor(props){
-        super(props)
-        //this.loadProducts = this.loadProducts.bind(this)
+	constructor(props) {
+		super(props)
+		//this.loadProducts = this.loadProducts.bind(this)
 	}
 
 	/*
 		Carrega os produtos
 	*/
-	loadProducts(token){
-		let pComponents= []
+	loadProducts(token) {
+		let pComponents = []
 		productService.getProducts(token)
-		.then(response => response.json())
-		.then(products => {
-			console.log('Iniciando loop dos produtos')
-			for(i in products){
-				//this.setState({ pComponents: this.state.pComponents+ })
-				pComponents.push(
-					<Text key={products[i].id}>{products[i].title}</Text>
-				);
-			}
-			this.setState({ loadedProducts: true, pComponents: pComponents})
-			console.log('Concluído');
-		})
-		if(this.state.loadedProducts){
+			.then(response => response.json())
+			.then(products => {
+				console.log('Iniciando loop dos produtos')
+				for (i in products) {
+					//this.setState({ pComponents: this.state.pComponents+ })
+					pComponents.push(
+						<Text key={products[i].id}>{products[i].title}</Text>
+					);
+				}
+				this.setState({ loadedProducts: true, pComponents: pComponents })
+				console.log('Concluído');
+			})
+		if (this.state.loadedProducts) {
 			console.log(pComponents)
-    		return (
-    			{pComponents}
-	        )	
-    	}
-    	return (
-    		<Text>Carregando...</Text>
-    	)
+			return (
+				{ pComponents }
+			)
+		}
+		return (
+			<Text>Carregando...</Text>
+		)
 	}
 
-    render(){
-    	return(
-    		<UserContext.Consumer>
-    			
-	            	{(value) => !this.state.loadedProducts? this.loadProducts(value.token): this.state.pComponents}
-	            
-	        </UserContext.Consumer>
-    	)
-    }
+	render() {
+		return (
+			<UserContext.Consumer>
 
-    loadSales(){
-    	//fetch('https://')
-    }
+				{(value) => !this.state.loadedProducts ? this.loadProducts(value.token) : this.state.pComponents}
+
+			</UserContext.Consumer>
+		)
+	}
+
+	loadSales() {
+		//fetch('https://')
+	}
 
 }

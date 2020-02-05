@@ -11,7 +11,7 @@ const { width, height } = Dimensions.get('window');
 
 export default class ForgotPassScreen extends React.Component {
 
-  constructor(props){
+  constructor(props) {
     super(props);
     this.state = {
       email: '',
@@ -38,33 +38,33 @@ export default class ForgotPassScreen extends React.Component {
   });
 
   render() {
-    if(this.state.fontLoaded){
-    return (
-      <View style={styles.container}>
-        <View style={styles.pageTittle}>
-          <Text style={styles.title}>Redefina</Text>
-          <Text style={styles.title}>para <Text style={[styles.title, {color: theme.colors.active}]}>continuar</Text></Text>
-          <Text style={styles.description}>Esqueceu sua senha ?</Text>
-        </View>
+    if (this.state.fontLoaded) {
+      return (
+        <View style={styles.container}>
+          <View style={styles.pageTittle}>
+            <Text style={styles.title}>Redefina</Text>
+            <Text style={styles.title}>para <Text style={[styles.title, { color: theme.colors.active }]}>continuar</Text></Text>
+            <Text style={styles.description}>Esqueceu sua senha ?</Text>
+          </View>
 
-        <View style={{marginTop: width / 18, paddingHorizontal: 20}}>
-          <EcoInput 
-            text="Email" 
-          />
-        </View>
+          <View style={{ marginTop: width / 18, paddingHorizontal: 20 }}>
+            <EcoInput
+              text="Email"
+            />
+          </View>
 
-        <View style={{ flex: 1, justifyContent: 'flex-end', width: width - 40, alignSelf: 'center', bottom: 20}}>
-          <EcoButton 
-            text="Redefinir Senha" 
-            onPress={this.submit}>
-          </EcoButton>  
+          <View style={{ flex: 1, justifyContent: 'flex-end', width: width - 40, alignSelf: 'center', bottom: 20 }}>
+            <EcoButton
+              text="Redefinir Senha"
+              onPress={this.submit}>
+            </EcoButton>
+          </View>
         </View>
-      </View>
-    );
-  }else      
-  return(
-    <AppLoading/>
-  )
+      );
+    } else
+      return (
+        <AppLoading />
+      )
   }
 
 }

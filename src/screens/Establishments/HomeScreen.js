@@ -12,15 +12,15 @@ export default class HomeScreen extends React.Component {
 	}
 
 	static navigationOptions = ({ navigation }) => {
-	    return {
-	    	header: <EcoEstablishmentHeader 
-	    				title={navigation.getParam('establishment').title}
-	    				description={navigation.getParam('establishment').description}
-	    			 />,
-	    }
+		return {
+			header: <EcoEstablishmentHeader
+				title={navigation.getParam('establishment').title}
+				description={navigation.getParam('establishment').description}
+			/>,
+		}
 	};
-	
-	render(){
+
+	render() {
 		return (
 			<Text>Olá mundo!</Text>
 		)

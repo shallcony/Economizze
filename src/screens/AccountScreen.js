@@ -11,7 +11,7 @@ const { width, height } = Dimensions.get('window');
 
 export default class AccountScreen extends React.Component {
 
-  constructor(props){
+  constructor(props) {
     super(props);
     this.state = {
       email: '',
@@ -35,66 +35,66 @@ export default class AccountScreen extends React.Component {
   static navigationOptions = ({ navigation }) => ({
     headerStyle: {},
     headerTransparent: true,
-    headerLeft: (
+    headerLeft: () => (
       <BackButton color={theme.colors.title} onPress={() => navigation.goBack(null)} />
-      ),
-    });
+    ),
+  });
 
   render() {
-    if(this.state.fontLoaded){
-    return (
-      <View style={styles.container}>
+    if (this.state.fontLoaded) {
+      return (
+        <View style={styles.container}>
           <View style={styles.pageTittle}>
             <Text style={styles.title}>Oi, Lucas.</Text>
-            <Text style={styles.title}>Suas <Text style={[styles.title, {color: theme.colors.active}]}>informações</Text></Text>
+            <Text style={styles.title}>Suas <Text style={[styles.title, { color: theme.colors.active }]}>informações</Text></Text>
             <Text style={styles.description}>Revise ou modifique suas informações</Text>
           </View>
 
-        <ScrollView>
-          <View style={{marginBottom: height / 20, paddingHorizontal: 20}}>
-            <EcoInput 
-              text="Nome" 
-            /> 
-          </View>
-
-          <View style={{marginBottom: height / 20, paddingHorizontal: 20}}>
-            <EcoInput 
-              text="Email" 
-            /> 
-          </View>
-
-          <View style={{marginBottom: height / 20, paddingHorizontal: 20}}>
-            <EcoInput 
-              text="Seu número" 
-            /> 
-          </View>
-
-          <View style={{ flexDirection: 'row', paddingHorizontal: 10, justifyContent: 'space-around', marginTop: 20}}>
-            <View style={{flexDirection: 'row'}}>
-              <CheckBox color={theme.colors.caption} checked={false} />
-              <Text style={{fontFamily: 'montserrat-regular', marginLeft: 20, color: theme.colors.caption}}>Masculino</Text>
+          <ScrollView>
+            <View style={{ marginBottom: height / 20, paddingHorizontal: 20 }}>
+              <EcoInput
+                text="Nome"
+              />
             </View>
 
-            <View style={{flexDirection: 'row'}}>
-              <CheckBox color={theme.colors.caption} checked={false} />
-              <Text style={{fontFamily: 'montserrat-regular', marginLeft: 20, color: theme.colors.caption}}>Feminino</Text>
+            <View style={{ marginBottom: height / 20, paddingHorizontal: 20 }}>
+              <EcoInput
+                text="Email"
+              />
             </View>
-          </View>
-        </ScrollView>
 
-        <View style={{flex: 1, justifyContent: 'flex-end', width: width - 40, alignSelf: 'center', bottom: 15}}>
-          <EcoButton
-            text="SALVAR INFORMAÇÕES">
-          </EcoButton>  
+            <View style={{ marginBottom: height / 20, paddingHorizontal: 20 }}>
+              <EcoInput
+                text="Seu número"
+              />
+            </View>
+
+            <View style={{ flexDirection: 'row', paddingHorizontal: 10, justifyContent: 'space-around', marginTop: 20 }}>
+              <View style={{ flexDirection: 'row' }}>
+                <CheckBox color={theme.colors.caption} checked={false} />
+                <Text style={{ fontFamily: 'montserrat-regular', marginLeft: 20, color: theme.colors.caption }}>Masculino</Text>
+              </View>
+
+              <View style={{ flexDirection: 'row' }}>
+                <CheckBox color={theme.colors.caption} checked={false} />
+                <Text style={{ fontFamily: 'montserrat-regular', marginLeft: 20, color: theme.colors.caption }}>Feminino</Text>
+              </View>
+            </View>
+          </ScrollView>
+
+          <View style={{ flex: 1, justifyContent: 'flex-end', width: width - 40, alignSelf: 'center', bottom: 15 }}>
+            <EcoButton
+              text="SALVAR INFORMAÇÕES">
+            </EcoButton>
+          </View>
         </View>
-    </View>
-    );
-  }else{
-    return(
-      <AppLoading/>
-    )
+      );
+    } else {
+      return (
+        <AppLoading />
+      )
+    }
   }
- }
 }
 
 const styles = StyleSheet.create({

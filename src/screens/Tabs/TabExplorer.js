@@ -10,108 +10,101 @@ import AccountScreen from '../AccountScreen';
 
 class TabExplorer extends React.Component {
 
-	async componentDidMount() {
-		await Font.loadAsync({
-			'montserrat-regular': require('../../assets/fonts/Montserrat-Regular.ttf'),
-			'montserrat-medium': require('../../assets/fonts/Montserrat-Medium.ttf'),
-			'montserrat-semibold': require('../../assets/fonts/Montserrat-SemiBold.ttf'),
-			'montserrat-bold': require('../../assets/fonts/Montserrat-Bold.ttf'),
-		});
+    async componentDidMount() {
+        await Font.loadAsync({
+            'montserrat-regular': require('../../assets/fonts/Montserrat-Regular.ttf'),
+            'montserrat-medium': require('../../assets/fonts/Montserrat-Medium.ttf'),
+            'montserrat-semibold': require('../../assets/fonts/Montserrat-SemiBold.ttf'),
+            'montserrat-bold': require('../../assets/fonts/Montserrat-Bold.ttf'),
+        });
 
-		this.setState({ fontLoaded: true });
-	}
+        this.setState({ fontLoaded: true });
+        // Or set a specific startFrame and endFrame with:
+        // this.animation.play(30, 120);
+        this.animation.play();
+        navigator.geolocation.getCurrentPosition(
+            (position) => {
+                this.setState({
+                    latitude: position.coords.latitude,
+                    longitude: position.coords.longitude,
+                    error: null,
+                    currentLocationLoaded: true
+                });
+            },
+            (error) => this.setState({ error: error.message }),
+            { enableHighAccuracy: true, timeout: 20000, maximumAge: 1000 },
+        );
+    }
 
-	componentDidMount() {
-		this.animation.play();
-		// Or set a specific startFrame and endFrame with:
-		// this.animation.play(30, 120);
-	  }
-	
-	  resetAnimation = () => {
-		this.animation.reset();
-		this.animation.play();
-	  };
+    resetAnimation = () => {
+        this.animation.reset();
+        this.animation.play();
+    };
 
-	state = {
-		latitude: 37.78825,
-		longitude: -122.4324,
-		currentLocationLoaded: false
-	}
+    state = {
+        latitude: 37.78825,
+        longitude: -122.4324,
+        currentLocationLoaded: false
+    }
 
-	constructor(props){
-		super(props)
-		this.openEstablishmentScreen = this.openEstablishmentScreen.bind(this);
-	}
+    constructor(props) {
+        super(props)
+        this.openEstablishmentScreen = this.openEstablishmentScreen.bind(this);
+    }
 
-	componentDidMount(){
-		 navigator.geolocation.getCurrentPosition(
-	       (position) => {
-	         this.setState({
-	           latitude: position.coords.latitude,
-	           longitude: position.coords.longitude,
-	           error: null,
-	           currentLocationLoaded: true
-	         });
-	       },
-	       (error) => this.setState({ error: error.message }),
-	       { enableHighAccuracy: true, timeout: 20000, maximumAge: 1000 },
-		 );
+    openEstablishmentScreen(Account) {
+        const { navigate } = this.props.navigation
+        navigate('AccountScreen');
+    }
 
-	}
+    render() {
+        if (this.state.currentLocationLoaded) {
+            return (
+                <Container>
+                    <MapView
+                        provider={PROVIDER_GOOGLE}
+                        style={styles.map}
+                        customMapStyle={mapStyle}
+                        initialRegion={{
+                            latitude: this.state.latitude,
+                            longitude: this.state.longitude,
+                            latitudeDelta: 0.0922,
+                            longitudeDelta: 0.0421,
+                        }}>
 
-	openEstablishmentScreen(Account){
-		const { navigate } = this.props.navigation
-		navigate('AccountScreen');
-	}
- 
-    render(){
-    	if(this.state.currentLocationLoaded){
-    		return (
-	        	<Container>
-					<MapView 
-						provider={PROVIDER_GOOGLE}
-						style={styles.map}
-						customMapStyle={mapStyle}
-			            initialRegion={{
-			      			latitude: this.state.latitude,
-			      			longitude: this.state.longitude,
-					      	latitudeDelta: 0.0922,
-					      	longitudeDelta: 0.0421,
-		    		}}>
 
-		    			  
-				    <Marker
-					image={require('../../assets/images/market.png')}
-				      coordinate={{
-				      	latitude: this.state.latitude,
-		      			longitude: this.state.longitude,
-					  }}
-				      title="Mercearia do João"
-				      description= "Lugar de comprar barato!"
-				      onPress={()=>{
-				      		this.openEstablishmentScreen({title: "Mercearia do João", description: "Lugar de comprar barato"})
-				      	}}
-				    />
-		    		</MapView>
-	        	</Container>
-	        )	
-    	}else{
-    		return (
-				<View style={styles.animationContainer}>
-					<LottieView
-						ref={animation => {
-						this.animation = animation;
-						}}
-						style={{
-						width: 400,
-						height: 400,
-						}}
-						source={require('../../assets/animations/find-location.json')}
-					/></View>
-    			
-    		)
-    	}
-        
+                        <Marker
+                            image={require('../../assets/images/market.png')}
+                            coordinate={{
+                                latitude: this.state.latitude,
+                                longitude: this.state.longitude,
+                            }}
+                            title="Mercearia do João"
+                            description="Lugar de comprar barato!"
+                            onPress={() => {
+                                this.openEstablishmentScreen({ title: "Mercearia do João", description: "Lugar de comprar barato" })
+                            }}
+                        />
+                    </MapView>
+                </Container>
+            )
+        } else {
+            return (
+                <View style={styles.animationContainer}>
+                    <LottieView
+                        ref={animation => {
+                            this.animation = animation;
+                        }}
+                        style={{
+                            width: 400,
+                            height: 400,
+                        }}
+                        source={require('../../assets/animations/find-location.json')}
+                    /></View>
+
+            )
+        }
+
     }
 
 }
@@ -119,18 +112,18 @@ class TabExplorer extends React.Component {
 export default withNavigation(TabExplorer);
 
 const styles = StyleSheet.create({
-  map: {
-    ...StyleSheet.absoluteFillObject,
-  },
-  animationContainer: {
-      flex: 1,
-	  justifyContent: "center",
-	  alignItems: "center"
-  }
+    map: {
+        ...StyleSheet.absoluteFillObject,
+    },
+    animationContainer: {
+        flex: 1,
+        justifyContent: "center",
+        alignItems: "center"
+    }
 });
 
 const mapStyle = [
-	{
+    {
         "featureType": "administrative",
         "elementType": "labels.text.fill",
         "stylers": [

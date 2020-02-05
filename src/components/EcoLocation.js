@@ -8,43 +8,43 @@ import * as theme from '../../theme';
 
 export default class EcoLocation extends React.Component {
 
-    constructor(props){
-        super(props);
-        this.state = {
-          fontLoaded: false
-        };
-      }
-    
-    async componentDidMount() {
-        await Font.loadAsync({
-          'montserrat-regular': require('../assets/fonts/Montserrat-Regular.ttf'),
-          'montserrat-medium': require('../assets/fonts/Montserrat-Medium.ttf'),
-          'montserrat-semibold': require('../assets/fonts/Montserrat-SemiBold.ttf'),
-          'montserrat-bold': require('../assets/fonts/Montserrat-Bold.ttf'),
-        });
-    
-        this.setState({ fontLoaded: true });
-      }
+  constructor(props) {
+    super(props);
+    this.state = {
+      fontLoaded: false
+    };
+  }
 
-    render(){
-      if(this.state.fontLoaded){
-        return (
-          <TouchableOpacity activeOpacity={0.6} style={{alignSelf: 'center', alignItems: 'center'}}>
-            <Text style={{color: theme.colors.caption, marginBottom: 2, fontSize:13, fontFamily: 'montserrat-regular'}}>Seu endereço</Text>
-            <View style={{flexDirection: 'row', alignItems: 'center'}}>
-              <Text style={{color: theme.colors.active, fontFamily: 'montserrat-regular', paddingRight: 5,}}>Colinas de pituaçu</Text>
-              <Icon type="Ionicons" color={theme.colors.active} name="md-arrow-dropdown" size={20} />
-            </View>
-          </TouchableOpacity>
-        )
-      }else      
-      return(
-        <AppLoading/>
+  async componentDidMount() {
+    await Font.loadAsync({
+      'montserrat-regular': require('../assets/fonts/Montserrat-Regular.ttf'),
+      'montserrat-medium': require('../assets/fonts/Montserrat-Medium.ttf'),
+      'montserrat-semibold': require('../assets/fonts/Montserrat-SemiBold.ttf'),
+      'montserrat-bold': require('../assets/fonts/Montserrat-Bold.ttf'),
+    });
+
+    this.setState({ fontLoaded: true });
+  }
+
+  render() {
+    if (this.state.fontLoaded) {
+      return (
+        <TouchableOpacity activeOpacity={0.6} style={{ alignSelf: 'center', alignItems: 'center' }}>
+          <Text style={{ color: theme.colors.caption, marginBottom: 2, fontSize: 13, fontFamily: 'montserrat-regular' }}>Seu endereço</Text>
+          <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+            <Text style={{ color: theme.colors.active, fontFamily: 'montserrat-regular', paddingRight: 5, }}>Colinas de pituaçu</Text>
+            <Icon type="Ionicons" color={theme.colors.active} name="md-arrow-dropdown" size={20} />
+          </View>
+        </TouchableOpacity>
       )
-    }
+    } else
+      return (
+        <AppLoading />
+      )
+  }
 
 }
 
 const styles = StyleSheet.create({
 
-  });
+});

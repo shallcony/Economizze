@@ -1,11 +1,11 @@
-import React, {Component} from 'react';
-import { 
-    Container, MenuTitle, MenuTitleBg 
+import React, { Component } from 'react';
+import {
+    Container, MenuTitle, MenuTitleBg
 } from './styles';
 
 export default class Title extends Component {
     render() {
-        return(
+        return (
             <Container>
                 <MenuTitle >{this.props.MenuTitle}</MenuTitle>
                 <MenuTitleBg />

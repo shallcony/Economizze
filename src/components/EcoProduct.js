@@ -30,13 +30,13 @@ class EcoProduct extends Component {
 const styles = StyleSheet.create({
     productContainer: {
         width: width / 2.5,
-        height: 200, marginLeft: 20, 
-        borderRadius: 12, 
-        overflow: 'hidden',   
+        height: 200, marginLeft: 20,
+        borderRadius: 12,
+        overflow: 'hidden',
     },
     productInfo: {
         flex: 1,
-        paddingLeft: 10, 
+        paddingLeft: 10,
         paddingTop: 10
     },
     productTitle: {
@@ -46,8 +46,8 @@ const styles = StyleSheet.create({
     },
     productDescription: {
         marginTop: 2,
-        color: '#B6B6B6', 
-        fontFamily: 'montserrat-regular', 
+        color: '#B6B6B6',
+        fontFamily: 'montserrat-regular',
         fontSize: 14
     }
 });

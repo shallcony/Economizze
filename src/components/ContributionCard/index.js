@@ -1,12 +1,12 @@
-import React, {Component} from 'react';
+import React, { Component } from 'react';
 
-import { 
-    Container, Card, CardTitle, CardDescription, CardContent, CardButton, CardButtonText 
+import {
+    Container, Card, CardTitle, CardDescription, CardContent, CardButton, CardButtonText
 } from './styles';
 
 export default class ContributionCard extends Component {
-    render(){
-        return(
+    render() {
+        return (
             <Container>
                 <Card>
                     <CardContent>

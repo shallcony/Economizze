@@ -17,22 +17,22 @@ class EcoCard extends Component {
           imageStyle={{ borderRadius: theme.sizes.radius }}
           source={this.props.cardImage}
         >
-        <View style={[styles.column, styles.destinationInfo, styles.shadow]}>
-          <Text style={styles.cardTitle}>
-            {this.props.title}
-          </Text>
-          <View style={[ styles.row, { justifyContent: 'space-between', alignItems: 'flex-end', }]}>
-            <Text style={{ color: theme.colors.caption, fontFamily: 'montserrat-regular' }}>
-              {this.props.location}
+          <View style={[styles.column, styles.destinationInfo, styles.shadow]}>
+            <Text style={styles.cardTitle}>
+              {this.props.title}
             </Text>
-            <Icon name="ios-arrow-forward" size={width * 0.04} color={theme.colors.caption} />
-          </View>
-          <View style={{marginTop: 5}}>
+            <View style={[styles.row, { justifyContent: 'space-between', alignItems: 'flex-end', }]}>
+              <Text style={{ color: theme.colors.caption, fontFamily: 'montserrat-regular' }}>
+                {this.props.location}
+              </Text>
+              <Icon name="ios-arrow-forward" size={width * 0.04} color={theme.colors.caption} />
+            </View>
+            <View style={{ marginTop: 5 }}>
               <EcoRating size={15} />
+            </View>
           </View>
-        </View>
-      </ImageBackground>
-    </TouchableOpacity>
+        </ImageBackground>
+      </TouchableOpacity>
     );
   }
 }
@@ -60,9 +60,9 @@ const styles = StyleSheet.create({
     borderRadius: theme.sizes.radius,
     elevation: 8
   },
-  cardTitle:{
-    fontSize: width * 0.042, 
-    color: theme.colors.title, 
+  cardTitle: {
+    fontSize: width * 0.042,
+    color: theme.colors.title,
     fontFamily: 'montserrat-bold'
   },
   destinationInfo: {

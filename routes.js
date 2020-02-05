@@ -10,33 +10,36 @@ import HomeScreen from './src/screens/HomeScreen';
 import EstablishmentScreen from './src/screens/EstablishmentScreen';
 import * as theme from './theme'
 
-const Routes = createStackNavigator({
-    //Home: {screen: HomeScreen},
-    Establishment: {
-        screen: EstablishmentScreen
+const Routes = createStackNavigator(
+    {
+        Establishment: {
+            screen: EstablishmentScreen
+        },
+        Home: {
+            screen: HomeScreen,
+            navigationOptions: {
+                headerShown: false
+            }
+        },
+        Splash: {
+            screen: SplashScreen
+        },
+        Login: {
+            screen: LoginScreen
+        },
+        Registry: {
+            screen: RegistryScreen
+        },
+        ForgotPass: {
+            screen: ForgotPassScreen
+        },
+        Scan: {
+            screen: ScanScreen,
+        },
     },
-    Home: { 
-        screen: HomeScreen,
-        navigationOptions: {
-            headerShown: false
-          }
-    },
-    Splash: {
-        screen: SplashScreen
-    },
-    Login: {
-        screen: LoginScreen
-    },
-    Registry: {
-        screen: RegistryScreen
-    },
-    ForgotPass: {
-        screen: ForgotPassScreen
-    },
-    Scan : {
-        screen: ScanScreen,
-    },
-  },
-  );
-  
-  export default createAppContainer(Routes);
+    {
+        initialRouteName: 'Home'
+    }
+);
+
+export default createAppContainer(Routes);

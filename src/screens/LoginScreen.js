@@ -12,7 +12,7 @@ const { width, height } = Dimensions.get('window');
 
 export default class LoginScreen extends React.Component {
 
-  constructor(props){
+  constructor(props) {
     super(props);
     this.navigateToSignUp = this.navigateToSignUp.bind(this);
     this.navigateToNumberVerification = this.navigateToNumberVerification.bind(this);
@@ -39,57 +39,57 @@ export default class LoginScreen extends React.Component {
     title: '',
     headerTransparent: true,
     headerLeft: () => <BackButton color={theme.colors.title} onPress={() => navigation.goBack(null)} />
-    });
+  });
 
-  navigateToSignUp(){
+  navigateToSignUp() {
     const { navigate } = this.props.navigation;
     navigate('Registry'); //Uso aquela constante para mandar à página Registry 
   }
-  
-  navigateToForgotPass(){
+
+  navigateToForgotPass() {
     const { navigate } = this.props.navigation;
     navigate('ForgotPass'); //Uso aquela constante para mandar à página Forgot Password 
   }
 
-  navigateToNumberVerification(){
+  navigateToNumberVerification() {
     const { navigate } = this.props.navigation;
     navigate('NumberVerification'); //Uso aquela constante para mandar à página Forgot Password 
   }
 
   render() {
-    if(this.state.fontLoaded){
-    return (
-      <View style={styles.container}>
-        <View style={styles.pageTittle}>
-          <Text style={styles.title}>Faça login</Text>
-          <Text style={styles.title}>para <Text style={[styles.title, {color: theme.colors.active}]}>continuar</Text></Text>
-          <Text style={styles.description}>Entre para economizar</Text>
-        </View>
+    if (this.state.fontLoaded) {
+      return (
+        <View style={styles.container}>
+          <View style={styles.pageTittle}>
+            <Text style={styles.title}>Faça login</Text>
+            <Text style={styles.title}>para <Text style={[styles.title, { color: theme.colors.active }]}>continuar</Text></Text>
+            <Text style={styles.description}>Entre para economizar</Text>
+          </View>
 
-        <View style={{marginBottom: height / 20, paddingHorizontal: 20}}>
-          <EcoInput text="Email" /> 
-        </View>
+          <View style={{ marginBottom: height / 20, paddingHorizontal: 20 }}>
+            <EcoInput text="Email" />
+          </View>
 
-        <View style={{paddingHorizontal: 20}}>
-          <EcoInputPassword secureTextEntry={true} text="Senha"  />
-        </View>
-        <Text style={styles.ForgotPass} onPress={this.navigateToForgotPass}>Esqueceu sua senha?</Text>
+          <View style={{ paddingHorizontal: 20 }}>
+            <EcoInputPassword secureTextEntry={true} text="Senha" />
+          </View>
+          <Text style={styles.ForgotPass} onPress={this.navigateToForgotPass}>Esqueceu sua senha?</Text>
 
-        <View style={{alignSelf: 'center', marginTop: 40}}>
-            <EcoButton text="Entrar" /> 
+          <View style={{ alignSelf: 'center', marginTop: 40 }}>
+            <EcoButton text="Entrar" />
+          </View>
+
+          <View style={{ flex: 1, justifyContent: 'flex-end', width: width - 40, alignSelf: 'center', bottom: 20 }}>
+            <Text style={styles.SingUp}>Não tem uma conta? <Text style={styles.SingUpLink} onPress={this.navigateToSignUp}>Cadastre-se</Text></Text>
+          </View>
         </View>
-        
-        <View style={{flex: 1, justifyContent: 'flex-end', width: width - 40, alignSelf: 'center', bottom: 20}}>
-          <Text style={styles.SingUp}>Não tem uma conta? <Text style={styles.SingUpLink} onPress={this.navigateToSignUp}>Cadastre-se</Text></Text>
-        </View>
-    </View>
-    );
-  }else{
-    return(
-      <AppLoading/>
-    )
+      );
+    } else {
+      return (
+        <AppLoading />
+      )
+    }
   }
- }
 }
 
 const styles = StyleSheet.create({
@@ -119,7 +119,7 @@ const styles = StyleSheet.create({
     fontFamily: 'montserrat-regular',
   },
 
-  ForgotPass:{
+  ForgotPass: {
     textAlign: "right",
     fontSize: 13,
     fontFamily: 'montserrat-regular',
@@ -127,13 +127,13 @@ const styles = StyleSheet.create({
     marginTop: 10,
     paddingHorizontal: 20
   },
-  SingUp:{
+  SingUp: {
     color: theme.colors.caption,
     fontFamily: 'montserrat-regular',
     alignSelf: 'center',
     fontSize: 13,
   },
-  SingUpLink:{
+  SingUpLink: {
     color: theme.colors.active,
     fontFamily: 'montserrat-medium'
   },

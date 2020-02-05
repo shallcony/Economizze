@@ -5,14 +5,14 @@ import * as theme from '../../theme';
 
 export default class EcoInputPassword extends React.Component {
 
-    constructor(props){
-        super(props)
-    }
+  constructor(props) {
+    super(props)
+  }
 
-    state = {
-      isFocused: false,
-      icon: "eye-off",
-      password: true,
+  state = {
+    isFocused: false,
+    icon: "eye-off",
+    password: true,
   };
 
   handleFocus = () => this.setState({ isFocused: true });
@@ -30,31 +30,31 @@ export default class EcoInputPassword extends React.Component {
   }
 
   _changeIcon() {
-      this.setState(prevState => ({
-          icon: prevState.icon === 'eye' ? 'eye-off' : 'eye',
-          password: !prevState.password
-      }));
+    this.setState(prevState => ({
+      icon: prevState.icon === 'eye' ? 'eye-off' : 'eye',
+      password: !prevState.password
+    }));
   }
 
-    render(){
-      const inputStyle = {
-        borderBottomColor: this._animatedIsFocused.interpolate({
-          inputRange: [0, 1],
-          outputRange: [theme.colors.gray, '#D0D5DF'],
-        }),
-        borderBottomWidth: this._animatedIsFocused.interpolate({
-          inputRange: [0, 1],
-          outputRange: [1, 1.8],
-        }),
-      };
-        return (
-          <Item floatingLabel style={inputStyle}>
-            <Label style={{color: theme.colors.caption, marginTop: -2}}>{this.props.text}</Label>
-            <Input onFocus={this.handleFocus} onBlur={this.handleBlur} secureTextEntry={this.state.password} style={{color: theme.colors.title, fontFamily: 'montserrat-semibold'}} />
-            <Icon style={{color: theme.colors.caption}} name={this.state.icon} onPress={() => this._changeIcon()} />
-          </Item>
-        );
-    }    
+  render() {
+    const inputStyle = {
+      borderBottomColor: this._animatedIsFocused.interpolate({
+        inputRange: [0, 1],
+        outputRange: [theme.colors.gray, '#D0D5DF'],
+      }),
+      borderBottomWidth: this._animatedIsFocused.interpolate({
+        inputRange: [0, 1],
+        outputRange: [1, 1.8],
+      }),
+    };
+    return (
+      <Item floatingLabel style={inputStyle}>
+        <Label style={{ color: theme.colors.caption, marginTop: -2 }}>{this.props.text}</Label>
+        <Input onFocus={this.handleFocus} onBlur={this.handleBlur} secureTextEntry={this.state.password} style={{ color: theme.colors.title, fontFamily: 'montserrat-semibold' }} />
+        <Icon style={{ color: theme.colors.caption }} name={this.state.icon} onPress={() => this._changeIcon()} />
+      </Item>
+    );
+  }
 
 }
 

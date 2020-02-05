@@ -13,83 +13,81 @@ class EcoListItem extends Component {
     constructor() {
         super();
         this.state = {
-          show: false,
-          fadeAnim: new Animated.Value(0),
+            show: false,
+            fadeAnim: new Animated.Value(0),
         };
-      }
+    }
 
-
-  
     ShowHideComponent() {
         Animated.timing(                  // Animate over time
-          this.state.fadeAnim,            // The animated value to drive
-          {
-            toValue: 1,                   // Animate to opacity: 1 (opaque)
-            duration: 500,              // Make it take a while
-          }
+            this.state.fadeAnim,            // The animated value to drive
+            {
+                toValue: 1,                   // Animate to opacity: 1 (opaque)
+                duration: 500,              // Make it take a while
+            }
         ).start();                        // Starts the animation
-      }
+    }
 
     render() {
         let { fadeAnim } = this.state;
         return (
             <View>
-            <TouchableOpacity activeOpacity={0.85} style={{flexDirection: 'row', backgroundColor: "#FFFFFF", width: width - 30, height: width * 0.14, alignItems: 'center', borderRadius: 5, marginBottom: 12, borderWidth: 1, borderColor: '#F5F5F5'}} onPress={ this.props.onPress }>
-                <LinearGradient
-                    colors={['#FE9FA1', '#FCB4B0',]}
-                    start={[1, 1]}
-                    end={[1, 0]}
-                    style={styles.button}>
+                <TouchableOpacity activeOpacity={0.85} style={{ flexDirection: 'row', backgroundColor: "#FFFFFF", width: width - 30, height: width * 0.14, alignItems: 'center', borderRadius: 5, marginBottom: 12, borderWidth: 1, borderColor: '#F5F5F5' }} onPress={this.props.onPress}>
+                    <LinearGradient
+                        colors={['#FE9FA1', '#FCB4B0',]}
+                        start={[1, 1]}
+                        end={[1, 0]}
+                        style={styles.button}>
                         <Icon name="food-apple" color="#FFFFFF" size={24} />
-                </LinearGradient>
-                <View style={{flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between'}}>
-                    <View>
-                        <Text style={{fontFamily: 'montserrat-medium', fontSize: 15, color: theme.colors.secundary}}>Frutas</Text>
-                        <Text style={{fontFamily: 'montserrat-medium', fontSize: 12, color: theme.colors.caption}}>4 produtos</Text>
+                    </LinearGradient>
+                    <View style={{ flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+                        <View>
+                            <Text style={{ fontFamily: 'montserrat-medium', fontSize: 15, color: theme.colors.secundary }}>Frutas</Text>
+                            <Text style={{ fontFamily: 'montserrat-medium', fontSize: 12, color: theme.colors.caption }}>4 produtos</Text>
+                        </View>
+                        <Icon name="dots-vertical" color={theme.colors.caption} size={25} onPress={() => this.ShowHideComponent()} />
                     </View>
-                    <Icon name="dots-vertical" color={theme.colors.caption} size={25} onPress={() => this.ShowHideComponent()} />
-                </View>
-            </TouchableOpacity>
+                </TouchableOpacity>
 
-            {this.state.show ? (
-            <Animated.View style={{position: 'absolute', alignSelf: 'flex-end', marginTop: 40, alignContent: 'flex-start', paddingVertical: 4, minWidth: 120, backgroundColor: '#ffffff', elevation: 2, borderRadius: 5, alignItems: 'center', opacity: this.state.show ? fadeAnim : 0}}>
-                <Text style={{fontFamily: 'montserrat-medium', color: theme.colors.title, padding: 3}}>Excluir</Text>
-                <Text style={{fontFamily: 'montserrat-medium', color: theme.colors.title, padding: 3}}>Editar</Text>
-            </Animated.View>
-            ) : null}
-              <TouchableOpacity activeOpacity={0.85} style={{flexDirection: 'row', backgroundColor: "#FFFFFF", width: width - 30, height: width * 0.14, alignItems: 'center', borderRadius: 5, marginBottom: 12, borderWidth: 1, borderColor: '#F5F5F5'}} onPress={ this.props.onPress }>
-                <LinearGradient
-                    colors={['#A890D3', '#F8C0EA',]}
-                    start={[1, 1]}
-                    end={[1, 0]}
-                    style={styles.button}>
+                {this.state.show ? (
+                    <Animated.View style={{ position: 'absolute', alignSelf: 'flex-end', marginTop: 40, alignContent: 'flex-start', paddingVertical: 4, minWidth: 120, backgroundColor: '#ffffff', elevation: 2, borderRadius: 5, alignItems: 'center', opacity: this.state.show ? fadeAnim : 0 }}>
+                        <Text style={{ fontFamily: 'montserrat-medium', color: theme.colors.title, padding: 3 }}>Excluir</Text>
+                        <Text style={{ fontFamily: 'montserrat-medium', color: theme.colors.title, padding: 3 }}>Editar</Text>
+                    </Animated.View>
+                ) : null}
+                <TouchableOpacity activeOpacity={0.85} style={{ flexDirection: 'row', backgroundColor: "#FFFFFF", width: width - 30, height: width * 0.14, alignItems: 'center', borderRadius: 5, marginBottom: 12, borderWidth: 1, borderColor: '#F5F5F5' }} onPress={this.props.onPress}>
+                    <LinearGradient
+                        colors={['#A890D3', '#F8C0EA',]}
+                        start={[1, 1]}
+                        end={[1, 0]}
+                        style={styles.button}>
                         <Icon name="spray-bottle" color="#FFFFFF" size={24} />
-                </LinearGradient>
-                <View style={{flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between'}}>
-                    <View>
-                        <Text style={{fontFamily: 'montserrat-medium', fontSize: 15, color: theme.colors.secundary}}>Limpeza</Text>
-                        <Text style={{fontFamily: 'montserrat-medium', fontSize: 12, color: theme.colors.caption}}>2 produtos</Text>
+                    </LinearGradient>
+                    <View style={{ flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+                        <View>
+                            <Text style={{ fontFamily: 'montserrat-medium', fontSize: 15, color: theme.colors.secundary }}>Limpeza</Text>
+                            <Text style={{ fontFamily: 'montserrat-medium', fontSize: 12, color: theme.colors.caption }}>2 produtos</Text>
+                        </View>
+                        <Icon name="dots-vertical" color={theme.colors.caption} size={25} />
                     </View>
-                    <Icon name="dots-vertical" color={theme.colors.caption} size={25} />
-                </View>
-            </TouchableOpacity>
+                </TouchableOpacity>
 
-            <TouchableOpacity activeOpacity={0.85} style={{flexDirection: 'row', backgroundColor: "#FFFFFF", width: width - 30, height: width * 0.14, alignItems: 'center', borderRadius: 5, marginBottom: 12, borderWidth: 1, borderColor: '#F5F5F5'}} onPress={ this.props.onPress }>
-                <LinearGradient
-                    colors={['#39F6C8', '#41EB8A',]}
-                    start={[1, 1]}
-                    end={[1, 0]}
-                    style={styles.button}>
+                <TouchableOpacity activeOpacity={0.85} style={{ flexDirection: 'row', backgroundColor: "#FFFFFF", width: width - 30, height: width * 0.14, alignItems: 'center', borderRadius: 5, marginBottom: 12, borderWidth: 1, borderColor: '#F5F5F5' }} onPress={this.props.onPress}>
+                    <LinearGradient
+                        colors={['#39F6C8', '#41EB8A',]}
+                        start={[1, 1]}
+                        end={[1, 0]}
+                        style={styles.button}>
                         <Icon name="barley" color="#FFFFFF" size={24} />
-                </LinearGradient>
-                <View style={{flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between'}}>
-                    <View>
-                        <Text style={{fontFamily: 'montserrat-medium', fontSize: 15, color: theme.colors.secundary}}>Hortaliças</Text>
-                        <Text style={{fontFamily: 'montserrat-medium', fontSize: 12, color: theme.colors.caption}}>7 produtos</Text>
+                    </LinearGradient>
+                    <View style={{ flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+                        <View>
+                            <Text style={{ fontFamily: 'montserrat-medium', fontSize: 15, color: theme.colors.secundary }}>Hortaliças</Text>
+                            <Text style={{ fontFamily: 'montserrat-medium', fontSize: 12, color: theme.colors.caption }}>7 produtos</Text>
+                        </View>
+                        <Icon name="dots-vertical" color={theme.colors.caption} size={25} />
                     </View>
-                    <Icon name="dots-vertical" color={theme.colors.caption} size={25} />
-                </View>
-            </TouchableOpacity>
+                </TouchableOpacity>
             </View>
         );
     }

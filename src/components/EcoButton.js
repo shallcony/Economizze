@@ -10,15 +10,15 @@ const { width, height } = Dimensions.get('window');
 export default class EcoButton extends React.Component {
 	render() {
 		return (
-			<TouchableOpacity onPress={ this.props.onPress }>
+			<TouchableOpacity onPress={this.props.onPress}>
 				<LinearGradient
 					colors={['#38F8D2', '#42E97B',]}
 					start={[1, 0]}
 					end={[0.2, 0]}
 					style={styles.button}>
-					<View style={{flex: 1}}>
+					<View style={{ flex: 1 }}>
 						<Text style={styles.buttonTxt}>
-							{ this.props.text }
+							{this.props.text}
 						</Text>
 					</View>
 				</LinearGradient>
