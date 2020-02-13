@@ -7,6 +7,7 @@ export default class EcoInputPassword extends React.Component {
 
   constructor(props) {
     super(props)
+    this._animatedIsFocused = new Animated.Value(0);
   }
 
   state = {
@@ -17,10 +18,6 @@ export default class EcoInputPassword extends React.Component {
 
   handleFocus = () => this.setState({ isFocused: true });
   handleBlur = () => this.setState({ isFocused: false });
-
-  componentWillMount() {
-    this._animatedIsFocused = new Animated.Value(0);
-  }
 
   componentDidUpdate() {
     Animated.timing(this._animatedIsFocused, {

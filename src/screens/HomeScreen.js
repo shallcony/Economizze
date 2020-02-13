@@ -53,25 +53,24 @@ const TabNavigator = createBottomTabNavigator({
 		}
 	}
 },
-
-	{
-		tabBarOptions: {
-			activeTintColor: theme.colors.active,
-			inactiveTintColor: theme.colors.gray,
-			showLabel: false,
-			labelStyle: {
-				fontSize: 10,
-			},
-			style: {
-				backgroundColor: 'white',
-				borderTopWidth: 0,
-				shadowOffset: { width: 5, height: 3 },
-				shadowColor: 'black',
-				shadowOpacity: 0.5,
-				elevation: 5,
-			}
+{
+	tabBarOptions: {
+		activeTintColor: theme.colors.active,
+		inactiveTintColor: theme.colors.gray,
+		showLabel: false,
+		labelStyle: {
+			fontSize: 10,
+		},
+		style: {
+			backgroundColor: 'white',
+			borderTopWidth: 0,
+			shadowOffset: { width: 5, height: 3 },
+			shadowColor: 'black',
+			shadowOpacity: 0.5,
+			elevation: 5,
 		}
-	})
+	}
+})
 
 const styles = StyleSheet.create({
 	container: {

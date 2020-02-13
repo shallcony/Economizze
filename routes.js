@@ -38,7 +38,7 @@ const Routes = createStackNavigator(
         },
     },
     {
-        initialRouteName: 'Home'
+        initialRouteName: 'Login'
     }
 );
 

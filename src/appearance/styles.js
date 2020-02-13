@@ -1,0 +1,20 @@
+export const Badge = { 
+    fontFamily: 'montserrat-medium',
+    fontSize: 13,
+    color: '#DDE5E9',
+    paddingHorizontal: 10,
+    paddingVertical: 3,
+    borderRadius: 13,
+    borderColor: '#DDE5E9',
+    borderWidth: 1,
+    marginRight: 10 
+}
+
+export const SubTitle = (width) => {
+    return {
+        fontSize: width * 0.042,
+        fontFamily: 'montserrat-semibold',
+        color: theme.colors.title,
+        marginBottom: 10 
+    }
+}

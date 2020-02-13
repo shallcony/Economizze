@@ -9,6 +9,8 @@ import EcoSearch from "../../components/EcoSearch";
 import EcoCard from "../../components/EcoCard";
 import EcoLocation from "../../components/EcoLocation";
 import Scan from '../ScanScreen';
+import { Badge, SubTitle } from '../../appearance/styles';
+
 const { height, width } = Dimensions.get('window')
 
 class TabHome extends Component {
@@ -64,15 +66,15 @@ class TabHome extends Component {
                                 </View>
                                 <ScrollView horizontal={true} showsHorizontalScrollIndicator={false}>
                                     <View style={{ flexDirection: 'row', paddingHorizontal: 20, }}>
-                                        <Text style={{ fontFamily: 'montserrat-medium', fontSize: 13, color: '#DDE5E9', paddingHorizontal: 10, paddingVertical: 3, borderRadius: 13, borderColor: '#DDE5E9', borderWidth: 1, marginRight: 10 }}>Tudo</Text>
-                                        <Text style={{ fontFamily: 'montserrat-medium', fontSize: 13, color: '#DDE5E9', paddingHorizontal: 10, paddingVertical: 3, borderRadius: 13, borderColor: '#DDE5E9', borderWidth: 1, marginRight: 10 }}>Alimentos</Text>
-                                        <Text style={{ fontFamily: 'montserrat-medium', fontSize: 13, color: '#DDE5E9', paddingHorizontal: 10, paddingVertical: 3, borderRadius: 13, borderColor: '#DDE5E9', borderWidth: 1, marginRight: 10 }}>Limpeza</Text>
-                                        <Text style={{ fontFamily: 'montserrat-medium', fontSize: 13, color: '#DDE5E9', paddingHorizontal: 10, paddingVertical: 3, borderRadius: 13, borderColor: '#DDE5E9', borderWidth: 1, marginRight: 10 }}>Bebidas</Text>
-                                        <Text style={{ fontFamily: 'montserrat-medium', fontSize: 13, color: '#DDE5E9', paddingHorizontal: 10, paddingVertical: 3, borderRadius: 13, borderColor: '#DDE5E9', borderWidth: 1, marginRight: 10 }}>Hortifruti</Text>
+                                        <Text style={Badge}>Tudo</Text>
+                                        <Text style={Badge}>Alimentos</Text>
+                                        <Text style={Badge}>Limpeza</Text>
+                                        <Text style={Badge}>Bebidas</Text>
+                                        <Text style={Badge}>Hortifruti</Text>
                                     </View>
                                 </ScrollView>
                                 <View style={{ paddingHorizontal: 20, flex: 1, marginTop: 30 }}>
-                                    <Text style={{ fontSize: width * 0.042, fontFamily: 'montserrat-semibold', color: theme.colors.title, marginBottom: 10 }}>Supermercados próximo a você.</Text>
+                                    <Text style={SubTitle(width)}>Supermercados próximo a você.</Text>
                                     <EcoCard
                                         cardImage={{ uri: "https://images.pexels.com/photos/1260305/pexels-photo-1260305.jpeg?auto=compress&cs=tinysrgb&h=750&w=1260" }}
                                         title="Melhor Opção"

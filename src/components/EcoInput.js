@@ -7,6 +7,7 @@ export default class EcoInput extends React.Component {
 
   constructor(props) {
     super(props)
+    this._animatedIsFocused = new Animated.Value(0);
   }
 
   state = {
@@ -15,10 +16,6 @@ export default class EcoInput extends React.Component {
 
   handleFocus = () => this.setState({ isFocused: true });
   handleBlur = () => this.setState({ isFocused: false });
-
-  componentWillMount() {
-    this._animatedIsFocused = new Animated.Value(0);
-  }
 
   componentDidUpdate() {
     Animated.spring(this._animatedIsFocused, {

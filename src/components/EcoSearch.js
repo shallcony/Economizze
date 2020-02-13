@@ -23,7 +23,7 @@ class EcoSearch extends Component {
 const styles = StyleSheet.create({
   search: {
     fontFamily: 'montserrat-regular',
-    fontSize: 16,
+    fontSize: 11,
     color: theme.colors.title,
   },
 });
