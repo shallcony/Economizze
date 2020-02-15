@@ -38,7 +38,14 @@ export default class EcoInput extends React.Component {
     return (
       <Item floatingLabel style={inputStyle}>
         <Label style={{ color: theme.colors.caption, marginTop: -2 }}>{this.props.text}</Label>
-        <Input onFocus={this.handleFocus} onBlur={this.handleBlur} style={{ color: theme.colors.title, fontFamily: 'montserrat-semibold' }} />
+        <Input onFocus={this.handleFocus} 
+          autoCompleteType={this.props.autoCompleteType} 
+          keyboardType={this.props.keyboardType}
+          textContentType={this.props.textContentType}
+          autoCapitalize={this.props.autoCapitalize}
+          onBlur={this.handleBlur} 
+          onChangeText={this.props.onChangeText} 
+          style={{ color: theme.colors.title, fontFamily: 'montserrat-semibold' }} />
       </Item>
     );
   }

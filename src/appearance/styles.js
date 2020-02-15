@@ -1,3 +1,5 @@
+import { colors } from '../../theme'
+
 export const Badge = { 
     fontFamily: 'montserrat-medium',
     fontSize: 13,
@@ -14,7 +16,7 @@ export const SubTitle = (width) => {
     return {
         fontSize: width * 0.042,
         fontFamily: 'montserrat-semibold',
-        color: theme.colors.title,
+        color: colors.title,
         marginBottom: 10 
     }
 }

@@ -1,9 +1,10 @@
 {
   "expoServerPort": 19000,
-  "packagerPort": null,
-  "packagerPid": null,
+  "packagerPort": 19001,
+  "packagerPid": 9576,
   "devToolsPort": 19002,
   "expoServerNgrokUrl": "https://s4-kan.anonymous.economizze.exp.direct",
   "packagerNgrokUrl": "https://packager.s4-kan.anonymous.economizze.exp.direct",
-  "ngrokPid": 8556
+  "ngrokPid": 2544,
+  "webpackServerPort": 19006
 }

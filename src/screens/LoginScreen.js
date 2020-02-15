@@ -7,21 +7,28 @@ import EcoInputPassword from '../components/EcoInputPassword';
 import BackButton from '../components/BackButton';
 import * as theme from '../../theme';
 import EcoInput from '../components/EcoInput';
+import Reflux from 'reflux'
+import UserStore from '../stores/UserStore'
+import { UserActions } from '../stores/EcoActions'
+import { Host } from '../../Host'
 
 const { width, height } = Dimensions.get('window');
 
-export default class LoginScreen extends React.Component {
+export default class LoginScreen extends Reflux.Component {
 
   constructor(props) {
     super(props);
     this.navigateToSignUp = this.navigateToSignUp.bind(this);
     this.navigateToNumberVerification = this.navigateToNumberVerification.bind(this);
     this.navigateToForgotPass = this.navigateToForgotPass.bind(this);
+    this._login = this._login.bind(this)
     this.state = {
       email: '',
       password: '',
       fontLoaded: false,
+      loginText: 'Entrar'
     }
+    this.store = UserStore
   }
 
   async componentDidMount() {
@@ -40,6 +47,45 @@ export default class LoginScreen extends React.Component {
     headerTransparent: true,
     headerLeft: () => <BackButton color={theme.colors.title} onPress={() => navigation.goBack(null)} />
   });
+
+  _login() {
+    if( this.state.email.length == 0 || this.state.password.length == 0 ) {
+      Alert.alert(
+        'Ops! Alguém está desatento por aqui',
+        'Precisamos do seu login e senha para acessar sua conta.'
+      )
+    } else {
+      const user = {
+        email: this.state.email,
+        password: this.state.password
+      }
+      this.setState({
+        loginText: 'Entrando...'
+      })
+      fetch(Host + 'auth/login', {
+        method: 'POST',
+        headers: {
+          'Accept': 'application/json',
+          'Content-Type': 'application/json'
+        },  
+        body: JSON.stringify(user)
+      }).then(response => response.json()).then(json => {
+        if(json.statusCode == 401) {
+          Alert.alert('Login ou senha incorretos', 'Verifique se as informações digitadas estão corretas e tente novamente')
+          this.setState({
+            loginText: 'Entrar'
+          })
+        } else {
+          const token = json.accessToken
+          const user = json.data
+          UserActions.loginAction(user, token)
+          const { navigate } = this.props.navigation
+          navigate('Home')
+        }
+      })
+      .catch(err => console.log(err))
+    }
+  }
 
   navigateToSignUp() {
     const { navigate } = this.props.navigation;
@@ -67,16 +113,16 @@ export default class LoginScreen extends React.Component {
           </View>
 
           <View style={{ marginBottom: height / 20, paddingHorizontal: 20 }}>
-            <EcoInput text="Email" />
+            <EcoInput text="Email" autoCapitalize={'none'} textContentType={'emailAddress'} keyboardType={'email-address'} onChangeText={(_email) => this.setState({email: _email})} />
           </View>
 
           <View style={{ paddingHorizontal: 20 }}>
-            <EcoInputPassword secureTextEntry={true} text="Senha" />
+            <EcoInputPassword secureTextEntry={true} text="Senha" onChangeText={(_p) => this.setState({password: _p})} />
           </View>
           <Text style={styles.ForgotPass} onPress={this.navigateToForgotPass}>Esqueceu sua senha?</Text>
 
           <View style={{ alignSelf: 'center', marginTop: 40 }}>
-            <EcoButton text="Entrar" />
+            <EcoButton text={this.state.loginText} onPress={this._login} />
           </View>
 
           <View style={{ flex: 1, justifyContent: 'flex-end', width: width - 40, alignSelf: 'center', bottom: 20 }}>

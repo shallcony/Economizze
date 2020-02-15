@@ -1,18 +1,21 @@
 import React, { Component } from 'react'
 import { AppLoading } from 'expo';
 import * as Font from 'expo-font';
-import { Animated, Text, StyleSheet, View, ScrollView, FlatList, Image, ImageBackground, Dimensions, TouchableOpacity } from 'react-native'
+import { Text, StyleSheet, View, TouchableOpacity } from 'react-native'
 import Icon from 'react-native-vector-icons/Ionicons';
+import Reflux from 'reflux'
+import UserStore from '../stores/UserStore'
+import * as theme from '../../theme'
+import { getGeoLocation } from '../services/GeoLocation'
 
-import * as theme from '../../theme';
-
-export default class EcoLocation extends React.Component {
+export default class EcoLocation extends Reflux.Component {
 
   constructor(props) {
     super(props);
     this.state = {
       fontLoaded: false
     };
+    this.store = UserStore
   }
 
   async componentDidMount() {
@@ -29,11 +32,15 @@ export default class EcoLocation extends React.Component {
   render() {
     if (this.state.fontLoaded) {
       return (
-        <TouchableOpacity activeOpacity={0.6} style={{ alignSelf: 'center', alignItems: 'center' }}>
-          <Text style={{ color: theme.colors.caption, marginBottom: 2, fontSize: 13, fontFamily: 'montserrat-regular' }}>Seu endereço</Text>
+        <TouchableOpacity activeOpacity={0.6} style={{ alignSelf: 'center', alignItems: 'center', marginBottom: 15 }}>
+          <Text style={{ color: theme.colors.caption, marginBottom: 2, fontSize: 12, fontFamily: 'montserrat-regular' }}>Sua localização</Text>
           <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-            <Text style={{ color: theme.colors.active, fontFamily: 'montserrat-regular', paddingRight: 5, }}>Colinas de pituaçu</Text>
-            <Icon type="Ionicons" color={theme.colors.active} name="md-arrow-dropdown" size={20} />
+            <Text style={{ color: theme.colors.active, fontFamily: 'montserrat-regular', paddingRight: 5, fontSize: 11 }}>
+              {this.state.humanLocation}
+            </Text>
+            <TouchableOpacity onPress={getGeoLocation}>
+              <Icon type="Ionicons" color={theme.colors.active} name="md-sync" size={20} />
+            </TouchableOpacity>
           </View>
         </TouchableOpacity>
       )

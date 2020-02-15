@@ -10,10 +10,9 @@ import * as theme from '../../theme';
 class EcoSearch extends Component {
   render() {
     return (
-      <Item style={{ backgroundColor: "#F5F5F5", borderColor: '#F1F1F1', borderRadius: 5, height: 45, paddingHorizontal: 5 }} >
-        <Icon active name='ios-search' color={theme.colors.secundary} size={22} />
-        <Input style={styles.search} placeholderTextColor={"#839CA2"} placeholder={this.props.placeholder} />
-        <Icon onPress={this.props.onPress} type="Ionicons" active name='ios-barcode' color={theme.colors.secundary} size={22} />
+      <Item style={{ backgroundColor: "#F5F5F5", borderColor: '#F1F1F1', borderRadius: 5, height: 45, paddingHorizontal: 10 }} >
+        <Input style={styles.search} placeholderTextColor={"#839CA2"} placeholder={this.props.placeholder}  />
+        <Icon active name='ios-search' color={theme.colors.secundary} size={18} />
       </Item>
     );
   }
@@ -24,6 +23,7 @@ const styles = StyleSheet.create({
   search: {
     fontFamily: 'montserrat-regular',
     fontSize: 11,
+    paddingBottom: 18,
     color: theme.colors.title,
   },
 });

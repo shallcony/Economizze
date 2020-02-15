@@ -1,26 +1,31 @@
 import React, { Component } from "react";
 import { AppLoading } from 'expo';
 import * as Font from 'expo-font';
-import { View, Text, StyleSheet, SafeAreaView, TextInput, Platform, StatusBar, ScrollView, Image, Dimensions } from "react-native";
+import { View, Text, StyleSheet, SafeAreaView, TextInput, Platform, StatusBar, ScrollView, Image, Dimensions, Alert } from "react-native";
 import Icon from 'react-native-vector-icons/Ionicons';
 import EcoProduct from '../../components/EcoProduct';
-import * as theme from '../../../theme';
+import * as theme from '../../../theme'
 import EcoSearch from "../../components/EcoSearch";
 import EcoCard from "../../components/EcoCard";
 import EcoLocation from "../../components/EcoLocation";
 import Scan from '../ScanScreen';
 import { Badge, SubTitle } from '../../appearance/styles';
+import UserStore from '../../stores/UserStore'
+import { UserAction } from '../../stores/EcoActions'
+import Reflux from 'reflux'
+import { getGeoLocation } from '../../services/GeoLocation'
 
 const { height, width } = Dimensions.get('window')
 
-class TabHome extends Component {
+class TabHome extends Reflux.Component {
 
     constructor(props) {
         super(props);
         this.navigateToScan = this.navigateToScan.bind(this);
         this.state = {
             fontLoaded: false,
-        };
+        }
+        this.store = UserStore
     }
 
     navigateToScan() {
@@ -41,8 +46,8 @@ class TabHome extends Component {
         if (Platform.OS == 'android') {
             this.startHeaderHeight = 100 + StatusBar.currentHeight
         }
+        await getGeoLocation()
     }
-
 
     render() {
         if (this.state.fontLoaded) {
@@ -55,10 +60,14 @@ class TabHome extends Component {
                             </View>
                             <View style={{ flex: 1, backgroundColor: "#FBFBFB", }}>
                                 <View style={{ paddingHorizontal: 20 }}>
-                                    <Text style={{ fontSize: width * 0.055, fontFamily: 'montserrat-semibold', color: theme.colors.title }}>Olá, <Text style={{ fontFamily: 'montserrat-bold' }}>Lucas.</Text></Text>
-                                    <Text style={{ fontSize: width * 0.055, fontFamily: 'montserrat-semibold', color: theme.colors.title }}>O que deseja economizar?</Text>
+                                    <Text style={{ fontSize: width * 0.05, fontFamily: 'montserrat-semibold', color: theme.colors.title }}>
+                                        Olá, <Text style={{ fontFamily: 'montserrat-bold' }}>{this.state.user.name ?? 'Fulano'}</Text>
+                                    </Text>
+                                    <Text style={{ fontSize: width * 0.05, fontFamily: 'montserrat-semibold', color: theme.colors.title }}>
+                                        O que deseja economizar?
+                                    </Text>
                                 </View>
-                                <View style={{ paddingHorizontal: 20, marginBottom: 10, marginTop: 15 }}>
+                                <View style={{ paddingHorizontal: 10, marginBottom: 10, marginTop: 15, lineHeight: 0 }}>
                                     <EcoSearch
                                         placeholder="Pesquise por supermercados ou produtos"
                                         onPress={this.navigateToScan}
