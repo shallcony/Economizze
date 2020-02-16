@@ -51,7 +51,3 @@ export default class EcoLocation extends Reflux.Component {
   }
 
 }
-
-const styles = StyleSheet.create({
-
-});

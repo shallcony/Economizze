@@ -34,6 +34,9 @@ const Routes = createStackNavigator(
             screen: ForgotPassScreen
         },
         Scan: {
+            navigationOptions: {
+                headerShown: false
+            },
             screen: ScanScreen,
         },
     },

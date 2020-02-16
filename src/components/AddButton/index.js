@@ -1,9 +1,9 @@
 import React, { Component } from 'react';
 import Icon from 'react-native-vector-icons/Ionicons';
-
+import { withNavigation } from 'react-navigation'
 import { Button } from './styles';
 
-export default class AddButton extends Component {
+class AddButton extends Component {
 
     constructor(props) {
         super(props);
@@ -24,3 +24,5 @@ export default class AddButton extends Component {
         );
     }
 }
+
+export default withNavigation(AddButton)

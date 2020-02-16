@@ -1,6 +1,8 @@
 import * as Permissions from 'expo-permissions'
 import { googleMapsKey } from '../../Host'
 import * as Location from 'expo-location'
+import { UserActions } from '../stores/EcoActions'
+import { Alert } from 'react-native'
 
 export const getGeoLocation = async() => {
     let { status } = await Permissions.askAsync(Permissions.LOCATION);
@@ -13,7 +15,6 @@ export const getGeoLocation = async() => {
     const location = await Location.getCurrentPositionAsync({});
     const mapUrl = 'https://maps.googleapis.com/maps/api/geocode/json?address=' + location.coords.latitude + ','
     + location.coords.longitude + '&key=' + googleMapsKey;
-    console.log(mapUrl)
     fetch(mapUrl)
     .then((response) => response.json())
     .then((geoResult) => {

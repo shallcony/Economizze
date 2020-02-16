@@ -1,19 +1,17 @@
-import React, { Component } from "react";
+import React from "react";
 import { AppLoading } from 'expo';
 import * as Font from 'expo-font';
-import { View, Text, StyleSheet, SafeAreaView, TextInput, Platform, StatusBar, ScrollView, Image, Dimensions, Alert } from "react-native";
-import Icon from 'react-native-vector-icons/Ionicons';
+import { View, Text, StyleSheet, SafeAreaView, Platform, StatusBar, ScrollView, Dimensions } from "react-native";
 import EcoProduct from '../../components/EcoProduct';
 import * as theme from '../../../theme'
 import EcoSearch from "../../components/EcoSearch";
 import EcoCard from "../../components/EcoCard";
 import EcoLocation from "../../components/EcoLocation";
-import Scan from '../ScanScreen';
 import { Badge, SubTitle } from '../../appearance/styles';
 import UserStore from '../../stores/UserStore'
-import { UserAction } from '../../stores/EcoActions'
 import Reflux from 'reflux'
 import { getGeoLocation } from '../../services/GeoLocation'
+import { withNavigation } from 'react-navigation';
 
 const { height, width } = Dimensions.get('window')
 
@@ -125,7 +123,7 @@ class TabHome extends Reflux.Component {
         }
     }
 }
-export default TabHome;
+export default withNavigation(TabHome);
 
 const styles = StyleSheet.create({
     container: {
