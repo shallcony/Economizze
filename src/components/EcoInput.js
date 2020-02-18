@@ -26,7 +26,7 @@ export default class EcoInput extends React.Component {
 
   render() {
     const inputStyle = {
-      borderBottomColor: this._animatedIsFocused.interpolate({
+      /*borderBottomColor: this._animatedIsFocused.interpolate({
         inputRange: [0, 1],
         outputRange: [theme.colors.gray, '#D0D5DF'],
       }),
@@ -44,7 +44,11 @@ export default class EcoInput extends React.Component {
           textContentType={this.props.textContentType}
           autoCapitalize={this.props.autoCapitalize}
           onBlur={this.handleBlur} 
+          editable={this.props.editable}
           onChangeText={this.props.onChangeText} 
+          pointerEvents={this.props.pointerEvents}
+          onTouchStart={this.props.onTouchStart}
+          value={this.props.value}
           style={{ color: theme.colors.title, fontFamily: 'montserrat-semibold' }} />
       </Item>
     );

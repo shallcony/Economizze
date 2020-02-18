@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, ScrollView, View, Text, Image, Alert, Dimensions, BackHandler, Platform } from 'react-native';
+import { StyleSheet, ScrollView, View, Text, Alert, Dimensions, Platform } from 'react-native';
 import { CheckBox } from 'native-base'
 import * as theme from '../../theme';
 import EcoButton from '../components/EcoButton';
@@ -8,24 +8,35 @@ import EcoInput from '../components/EcoInput';
 import { AppLoading } from 'expo';
 import * as Font from 'expo-font';
 import EcoInputPassword from '../components/EcoInputPassword';
+import DateTimePicker from '@react-native-community/datetimepicker';
+import Reflux from 'reflux'
+import moment from 'moment'
+import { Host } from '../../Host'
 
 const { width, height } = Dimensions.get('window');
 
-export default class RegistryScreen extends React.Component {
+export default class RegistryScreen extends Reflux.Component {
 
   constructor(props) {
     super(props);
+    const startDate = new Date(1598051730000)
     this.state = {
       email: '',
       name: '',
       c_password: '',
       password: '',
+      birth_date: '',
       fontLoaded: false,
+      textSignUp: 'Criar conta',
+      date: startDate,
+      picker: false
     };
     this.submit = this.submit.bind(this);
     this.validate = this.validate.bind(this);
     this.navigateToLogin = this.navigateToLogin.bind(this);
     this.navigateToPrivacyPolicy = this.navigateToPrivacyPolicy.bind(this);
+    this.showPicker = this.showPicker.bind(this)
+    this.changeBirthDate = this.changeBirthDate.bind(this)
   }
 
   async componentDidMount() {
@@ -38,7 +49,6 @@ export default class RegistryScreen extends React.Component {
 
     this.setState({ fontLoaded: true });
   }
-
 
   static navigationOptions = ({ navigation }) => ({
     headerStyle: {},
@@ -70,7 +80,7 @@ export default class RegistryScreen extends React.Component {
   }
 
   submit() {
-    fetch('http://192.168.0.5/api/register',
+    fetch(`${Host}auth/register`,
       {
         method: 'POST',
         headers: {
@@ -78,73 +88,94 @@ export default class RegistryScreen extends React.Component {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
+          name: this.state.name,
           email: this.state.email,
           password: this.state.password,
-          c_password: this.state.c_password,
-          name: this.state.name
+          birth_date: this.state.birth_date
         })
       })
       .then((response) => response.json())
       .then((responseJson) => {
-        if (responseJson.error) {
-          if (responseJson.error.email !== undefined) {
-            Alert.alert('Ops!', responseJson.error.email[0], [{ text: 'OK' }])
+          if( responseJson.error ) {
+            Alert.alert('Ops!', responseJson.message)
+          } else {
+            //TODO -- Autenticação automática
+            const { navigate } = this.props.navigation;
+            navigate('Login'); //Uso aquela constante para mandar à página home
           }
-        } else {
-          const { navigate } = this.props.navigation;
-          navigate('Login'); //Uso aquela constante para mandar à página home
-        }
       })
       .catch((error) => {
-        console.log(error)
-        Alert.alert('Ops!', 'Algo de errado aconteceu ao cadastrar suas informações', [{ text: 'OK' }])
+        Alert.alert('Ops!', error.message, [{ text: 'OK' }])
       })
+  }
+
+  changeBirthDate(event, date) {
+    this.setState({
+      birth_date: moment(date).format('DD/MM/YYYY'),
+      picker: false
+    })
+  }
+
+  showPicker() {
+    this.setState({
+      picker: true
+    })
   }
 
   render() {
     if (this.state.fontLoaded) {
       return (
         <View style={styles.container}>
-
-          <View style={styles.pageTittle}>
-            <Text style={styles.title}>Cadastre-se</Text>
-            <Text style={styles.title}>para <Text style={[styles.title, { color: theme.colors.active }]}>continuar</Text></Text>
-            <Text style={styles.description}>Crie uma conta para economizar</Text>
-          </View>
-
-          <ScrollView contentContainerStyle={{}}>
-
+          <ScrollView>
+            <View style={styles.pageTittle}>
+              <Text style={styles.title}>Cadastre-se</Text>
+              <Text style={styles.title}>para <Text style={[styles.title, { color: theme.colors.active }]}>continuar</Text></Text>
+              <Text style={styles.description}>Crie uma conta para economizar</Text>
+            </View>
             <View style={{ marginBottom: 25, paddingHorizontal: 20, }}>
-              <EcoInput password={false} text="Nome" />
+              <EcoInput text="Nome" onChangeText={(_name) => this.setState({name: _name})}/>
             </View>
 
             <View style={{ marginBottom: 25, paddingHorizontal: 20 }}>
-              <EcoInput text="Email" />
+              <EcoInput text="Email" autoCapitalize={'none'} textContentType={'emailAddress'} keyboardType={'email-address'} onChangeText={(_email) => this.setState({email: _email})}/>
             </View>
 
             <View style={{ marginBottom: 25, paddingHorizontal: 20 }}>
-              <EcoInputPassword secureTextEntry={true} text="Senha" />
+              <EcoInput text="Data de nascimento" onTouchStart={this.showPicker} value={this.state.birth_date}/>
+            </View>
+            {this.state.picker && 
+              <DateTimePicker
+                timeZoneOffsetInMinutes={0}
+                value={this.state.date}
+                mode="date"
+                is24Hour={true}
+                display="default"
+                onChange={this.changeBirthDate}
+              />}
+            
+            <View style={{ marginBottom: 25, paddingHorizontal: 20 }}>
+              <EcoInputPassword secureTextEntry={true} text="Senha" onChangeText={(_password) => this.setState({password: _password})}/>
             </View>
 
             <View style={{ paddingHorizontal: 20, marginBottom: 20 }}>
-              <EcoInputPassword secureTextEntry={true} text="Confirmar senha" />
+              <EcoInputPassword secureTextEntry={true} text="Confirmar senha" onChangeText={(_password) => this.setState({c_password: _password})}/>
             </View>
 
             <View style={{ flexDirection: 'row', paddingHorizontal: 10, justifyContent: 'flex-start', marginTop: 15, marginBottom: 25 }}>
               <CheckBox style={{ borderRadius: 4 }} color={theme.colors.caption} checked={false} />
               <Text style={{ fontFamily: 'montserrat-regular', marginLeft: 20, color: theme.colors.caption }}>Li e aceito os <Text style={{ color: theme.colors.caption, textDecorationLine: 'underline' }} onPress={this.navigateToPrivacyPolicy} >Termos</Text> & <Text style={{ color: theme.colors.caption, textDecorationLine: 'underline' }} onPress={this.navigateToPrivacyPolicy}>Condições</Text></Text>
             </View>
-          </ScrollView>
 
-          <View style={{ justifyContent: 'flex-end', width: width - 40, alignSelf: 'center', bottom: 20, }}>
-            <View style={{ marginBottom: 20 }}>
-              <EcoButton
-                text="CADASTRAR"
-                onPress={this.submit}>
-              </EcoButton>
+            <View style={{ justifyContent: 'flex-end', width: width - 40, alignSelf: 'center', bottom: 20, }}>
+              <View style={{ marginBottom: 20 }}>
+                <EcoButton
+                  text={this.state.textSignUp}
+                  onPress={this.submit}>
+                </EcoButton>
+              </View>
+              <Text style={styles.SingIn}>Já tem uma conta? <Text style={styles.SingInLink} onPress={this.navigateToLogin}>Entre agora</Text></Text>
             </View>
-            <Text style={styles.SingIn}>Já tem uma conta? <Text style={styles.SingInLink} onPress={this.navigateToLogin}>Entre agora</Text></Text>
-          </View>
+          </ScrollView>
         </View>
       );
     } else
