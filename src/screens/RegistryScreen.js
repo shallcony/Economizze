@@ -80,6 +80,9 @@ export default class RegistryScreen extends Reflux.Component {
   }
 
   submit() {
+    this.setState({
+      textSignUp: 'Criando conta...'
+    })
     fetch(`${Host}auth/register`,
       {
         method: 'POST',
@@ -103,8 +106,14 @@ export default class RegistryScreen extends Reflux.Component {
             const { navigate } = this.props.navigation;
             navigate('Login'); //Uso aquela constante para mandar à página home
           }
+          this.setState({
+            textSignUp: 'Criar conta'
+          })
       })
       .catch((error) => {
+        this.setState({
+          textSignUp: 'Criar conta'
+        })
         Alert.alert('Ops!', error.message, [{ text: 'OK' }])
       })
   }
