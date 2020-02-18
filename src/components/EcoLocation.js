@@ -34,12 +34,12 @@ export default class EcoLocation extends Reflux.Component {
       return (
         <TouchableOpacity activeOpacity={0.6} style={{ alignSelf: 'center', alignItems: 'center', marginBottom: 15 }}>
           <Text style={{ color: theme.colors.caption, marginBottom: 2, fontSize: 12, fontFamily: 'montserrat-regular' }}>Sua localização</Text>
-          <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+          <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent:'center' }}>
             <Text style={{ color: theme.colors.active, fontFamily: 'montserrat-regular', paddingRight: 5, fontSize: 11 }}>
               {this.state.humanLocation}
             </Text>
             <TouchableOpacity onPress={getGeoLocation}>
-              <Icon type="Ionicons" color={theme.colors.active} name="md-sync" size={20} />
+              <Icon type="Ionicons" color={theme.colors.active} name="ios-arrow-down" size={14} />
             </TouchableOpacity>
           </View>
         </TouchableOpacity>

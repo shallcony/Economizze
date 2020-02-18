@@ -1,5 +1,6 @@
 import React from 'react'
 import { Container } from 'native-base'
+import * as Font from 'expo-font';
 import MapView, { Marker, PROVIDER_GOOGLE, UrlTile } from 'react-native-maps'
 import { StyleSheet, View } from 'react-native'
 import LottieView from "lottie-react-native";

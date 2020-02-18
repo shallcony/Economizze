@@ -41,7 +41,7 @@ const Routes = createStackNavigator(
         },
     },
     {
-        initialRouteName: 'Login'
+        initialRouteName: 'Registry'
     }
 );
 
