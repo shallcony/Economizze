@@ -1,10 +1,9 @@
 {
-  "expoServerPort": null,
-  "packagerPort": null,
-  "packagerPid": null,
   "devToolsPort": 19002,
-  "expoServerNgrokUrl": null,
-  "packagerNgrokUrl": null,
-  "ngrokPid": null,
-  "webpackServerPort": 19006
+  "expoServerPort": 19000,
+  "packagerPort": 19001,
+  "packagerPid": 10656,
+  "expoServerNgrokUrl": "https://yv-xbg.anonymous.economizze.exp.direct",
+  "packagerNgrokUrl": "https://packager.yv-xbg.anonymous.economizze.exp.direct",
+  "ngrokPid": 4332
 }

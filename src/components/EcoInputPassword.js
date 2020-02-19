@@ -35,19 +35,19 @@ export default class EcoInputPassword extends React.Component {
 
   render() {
     const inputStyle = {
-      borderBottomColor: this._animatedIsFocused.interpolate({
+      /*borderBottomColor: this._animatedIsFocused.interpolate({
         inputRange: [0, 1],
         outputRange: [theme.colors.gray, '#D0D5DF'],
       }),
       borderBottomWidth: this._animatedIsFocused.interpolate({
         inputRange: [0, 1],
         outputRange: [1, 1.8],
-      }),
+      }),*/
     };
     return (
       <Item floatingLabel style={inputStyle}>
         <Label style={{ color: theme.colors.caption, marginTop: -2 }}>{this.props.text}</Label>
-        <Input onFocus={this.handleFocus} onBlur={this.handleBlur} onChangeText={this.props.onChangeText} secureTextEntry={this.state.password} style={{ color: theme.colors.title, fontFamily: 'montserrat-semibold' }} />
+        <Input {...this.props} style={{ color: theme.colors.title, fontFamily: 'montserrat-semibold' }} />
         <Icon style={{ color: theme.colors.caption }} name={this.state.icon} onPress={() => this._changeIcon()} />
       </Item>
     );
