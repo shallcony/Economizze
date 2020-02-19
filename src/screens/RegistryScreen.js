@@ -24,11 +24,11 @@ export default class RegistryScreen extends Reflux.Component {
     this.store = UserStore
     const startDate = new Date(1598051730000)
     this.state = {
-      email: 'jsantos.class@gmail.com',
-      name: 'Jair Júnior',
-      c_password: '123456',
-      password: '123456',
-      birth_date: '01/06/1997',
+      email: '',
+      name: '',
+      c_password: '',
+      password: '',
+      birth_date: '',
       fontLoaded: false,
       textSignUp: 'Criar conta',
       date: startDate,
