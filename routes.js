@@ -7,6 +7,7 @@ import RegistryScreen from './src/screens/RegistryScreen';
 import ForgotPassScreen from './src/screens/ForgotPassScreen';
 import ScanScreen from './src/screens/ScanScreen';
 import HomeScreen from './src/screens/HomeScreen';
+import AccountScreen from './src/screens/AccountScreen';
 import EstablishmentScreen from './src/screens/EstablishmentScreen';
 import * as theme from './theme'
 
@@ -33,6 +34,9 @@ const Routes = createStackNavigator(
         ForgotPass: {
             screen: ForgotPassScreen
         },
+        Account: {
+            screen: AccountScreen
+        },
         Scan: {
             navigationOptions: {
                 headerShown: false
@@ -41,7 +45,7 @@ const Routes = createStackNavigator(
         },
     },
     {
-        initialRouteName: 'Registry'
+        initialRouteName: 'Splash'
     }
 );
 

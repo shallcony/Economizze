@@ -4,10 +4,8 @@ import * as Font from 'expo-font';
 import MapView, { Marker, PROVIDER_GOOGLE, UrlTile } from 'react-native-maps'
 import { StyleSheet, View } from 'react-native'
 import LottieView from "lottie-react-native";
-import { TabNavigator } from "react-navigation"
 
 import { withNavigation } from 'react-navigation'
-import AccountScreen from '../AccountScreen';
 
 class TabExplorer extends React.Component {
 
@@ -20,8 +18,6 @@ class TabExplorer extends React.Component {
         });
 
         this.setState({ fontLoaded: true });
-        // Or set a specific startFrame and endFrame with:
-        // this.animation.play(30, 120);
         this.animation.play();
         navigator.geolocation.getCurrentPosition(
             (position) => {
@@ -72,8 +68,7 @@ class TabExplorer extends React.Component {
                             latitudeDelta: 0.0922,
                             longitudeDelta: 0.0421,
                         }}>
-
-
+                            
                         <Marker
                             image={require('../../assets/images/market.png')}
                             coordinate={{

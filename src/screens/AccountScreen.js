@@ -1,11 +1,13 @@
 import React from 'react'
-import { AppLoading, Font } from 'expo';
+import { AppLoading } from 'expo'
+import * as Font from 'expo-font'
 import { StyleSheet, View, Text, Alert, Dimensions, Platform, ScrollView, Image } from 'react-native'
 import { CheckBox } from 'native-base'
 import EcoButton from '../components/EcoButton'
 import BackButton from '../components/BackButton'
 import * as theme from '../../theme'
 import EcoInput from '../components/EcoInput'
+import EcoInputPassword from '../components/EcoInputPassword'
 
 const { width, height } = Dimensions.get('window');
 
@@ -33,7 +35,7 @@ export default class AccountScreen extends React.Component {
   }
 
   static navigationOptions = ({ navigation }) => ({
-    headerStyle: {},
+    title: '',
     headerTransparent: true,
     headerLeft: () => (
       <BackButton color={theme.colors.title} onPress={() => navigation.goBack(null)} />
@@ -45,7 +47,7 @@ export default class AccountScreen extends React.Component {
       return (
         <View style={styles.container}>
           <View style={styles.pageTittle}>
-            <Text style={styles.title}>Oi, Lucas.</Text>
+            <Text style={styles.title}>Oi, Fulano.</Text>
             <Text style={styles.title}>Suas <Text style={[styles.title, { color: theme.colors.active }]}>informações</Text></Text>
             <Text style={styles.description}>Revise ou modifique suas informações</Text>
           </View>
@@ -64,27 +66,22 @@ export default class AccountScreen extends React.Component {
             </View>
 
             <View style={{ marginBottom: height / 20, paddingHorizontal: 20 }}>
-              <EcoInput
-                text="Seu número"
+              <EcoInputPassword
+                text="Senha"
               />
             </View>
 
-            <View style={{ flexDirection: 'row', paddingHorizontal: 10, justifyContent: 'space-around', marginTop: 20 }}>
-              <View style={{ flexDirection: 'row' }}>
-                <CheckBox color={theme.colors.caption} checked={false} />
-                <Text style={{ fontFamily: 'montserrat-regular', marginLeft: 20, color: theme.colors.caption }}>Masculino</Text>
-              </View>
-
-              <View style={{ flexDirection: 'row' }}>
-                <CheckBox color={theme.colors.caption} checked={false} />
-                <Text style={{ fontFamily: 'montserrat-regular', marginLeft: 20, color: theme.colors.caption }}>Feminino</Text>
-              </View>
+            <View style={{ marginBottom: height / 20, paddingHorizontal: 20 }}>
+              <EcoInput
+                text="Data de nascimento"
+              />
             </View>
+
           </ScrollView>
 
           <View style={{ flex: 1, justifyContent: 'flex-end', width: width - 40, alignSelf: 'center', bottom: 15 }}>
             <EcoButton
-              text="SALVAR INFORMAÇÕES">
+              text="Salvar informaçõs">
             </EcoButton>
           </View>
         </View>

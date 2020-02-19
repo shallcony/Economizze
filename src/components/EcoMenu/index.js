@@ -11,7 +11,7 @@ export default class EcoMenu extends Component {
 
     render() {
         return (
-            <Menu activeOpacity={0.6}>
+            <Menu onPress={this.props.onPress} activeOpacity={0.6}>
                 <MenuItem>
                     <MenuContent>
                         <MenuTitle>{this.props.title}</MenuTitle>

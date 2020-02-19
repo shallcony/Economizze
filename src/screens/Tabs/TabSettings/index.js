@@ -17,11 +17,17 @@ export default class TabSettings extends Component {
     constructor(props){
         super(props);
         this.navigateToScan = this.navigateToScan.bind(this);
+        this.navigateToAccount = this.navigateToAccount.bind(this);
     }
 
     navigateToScan(){
         const { navigate } = this.props.navigation;
         navigate('Scan'); //Uso aquela constante para mandar à página Registry 
+      }
+
+      navigateToAccount(){
+        const { navigate } = this.props.navigation;
+        navigate('Account'); //Uso aquela constante para mandar à página Registry 
       }
 
     async componentDidMount() {
@@ -55,6 +61,7 @@ export default class TabSettings extends Component {
                     MenuTitle="Minha Conta"
                  />
                 <MenuItem
+                    onPress={this.navigateToAccount}
                     title="Informações da conta"
                     MenuDescription="Modificar informações da conta"
                 />

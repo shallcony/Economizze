@@ -1,6 +1,6 @@
 import React from 'react'
-import { TextInput, StyleSheet, Animated } from 'react-native'
-import { Container, Header, Content, Item, Input, Icon, Label } from 'native-base'
+import { Animated } from 'react-native'
+import { Item, Input, Icon, Label } from 'native-base'
 import * as theme from '../../theme';
 
 export default class EcoInputPassword extends React.Component {
@@ -39,10 +39,10 @@ export default class EcoInputPassword extends React.Component {
         inputRange: [0, 1],
         outputRange: [theme.colors.gray, '#D0D5DF'],
       }),
-     /* borderBottomWidth: this._animatedIsFocused.interpolate({
+      borderBottomWidth: this._animatedIsFocused.interpolate({
         inputRange: [0, 1],
         outputRange: [1, 1.8],
-      }),*/
+      }),
     };
     return (
       <Item floatingLabel style={inputStyle}>
