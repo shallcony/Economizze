@@ -11,7 +11,9 @@ import EcoInputPassword from '../components/EcoInputPassword';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import Reflux from 'reflux'
 import moment from 'moment'
-import { Host } from '../../Host'
+import { Host, Header } from '../../Host'
+import UserStore from '../stores/UserStore'
+import { UserActions } from '../stores/EcoActions'
 
 const { width, height } = Dimensions.get('window');
 
@@ -19,17 +21,19 @@ export default class RegistryScreen extends Reflux.Component {
 
   constructor(props) {
     super(props);
+    this.store = UserStore
     const startDate = new Date(1598051730000)
     this.state = {
-      email: '',
-      name: '',
-      c_password: '',
-      password: '',
-      birth_date: '',
+      email: 'jsantos.class@gmail.com',
+      name: 'Jair Júnior',
+      c_password: '123456',
+      password: '123456',
+      birth_date: '01/06/1997',
       fontLoaded: false,
       textSignUp: 'Criar conta',
       date: startDate,
-      picker: false
+      picker: false,
+      loading: false
     };
     this.submit = this.submit.bind(this);
     this.validate = this.validate.bind(this);
@@ -81,7 +85,8 @@ export default class RegistryScreen extends Reflux.Component {
 
   submit() {
     this.setState({
-      textSignUp: 'Criando conta...'
+      textSignUp: 'Criando conta...',
+      loading: true
     })
     fetch(`${Host}auth/register`,
       {
@@ -101,10 +106,30 @@ export default class RegistryScreen extends Reflux.Component {
       .then((responseJson) => {
           if( responseJson.error ) {
             Alert.alert('Ops!', responseJson.message)
+            this.setState({
+              loading: false
+            })
           } else {
             //TODO -- Autenticação automática
-            const { navigate } = this.props.navigation;
-            navigate('Login'); //Uso aquela constante para mandar à página home
+            this.setState({
+              textSignUp: 'Fazendo login...'
+            })
+            fetch(`${Host}auth/login`,{
+              method: 'POST',
+              headers: Header,
+              body: JSON.stringify({
+                email: this.state.email,
+                password: this.state.password
+              })
+            }).then(r => r.json())
+            .then(token => {
+              console.log(token)
+              const accessToken = token.accessToken
+              const user = token.data
+              UserActions.loginAction(user, accessToken)
+              const { navigate } = this.props.navigation;
+              navigate('Home'); 
+            })
           }
           this.setState({
             textSignUp: 'Criar conta'
@@ -112,7 +137,8 @@ export default class RegistryScreen extends Reflux.Component {
       })
       .catch((error) => {
         this.setState({
-          textSignUp: 'Criar conta'
+          textSignUp: 'Criar conta',
+          loading: false
         })
         Alert.alert('Ops!', error.message, [{ text: 'OK' }])
       })
@@ -178,6 +204,7 @@ export default class RegistryScreen extends Reflux.Component {
             <View style={{ justifyContent: 'flex-end', width: width - 40, alignSelf: 'center', bottom: 20, }}>
               <View style={{ marginBottom: 20 }}>
                 <EcoButton
+                  disabled={this.state.loading}
                   text={this.state.textSignUp}
                   onPress={this.submit}>
                 </EcoButton>
