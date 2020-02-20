@@ -1,3 +1,5 @@
 <resources>
     <string name="app_name">Economizze</string>
+    <string name="facebook_app_id">444619536348782</string>
+    <string name="fb_login_protocol_scheme">fb444619536348782</string>
 </resources>

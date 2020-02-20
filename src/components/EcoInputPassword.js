@@ -1,6 +1,6 @@
 import React from 'react'
-import { TextInput, StyleSheet, Animated } from 'react-native'
-import { Container, Header, Content, Item, Input, Icon, Label } from 'native-base'
+import { Animated } from 'react-native'
+import { Item, Input, Icon, Label } from 'native-base'
 import * as theme from '../../theme';
 
 export default class EcoInputPassword extends React.Component {

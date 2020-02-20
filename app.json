@@ -3,7 +3,7 @@
   "displayName": "Economizze",
   "expo": {
     "name": "Economizze",
-    "slug": "expo-template-bare",
+    "slug": "economizze",
     "privacy": "unlisted",
     "sdkVersion": "36.0.0",
     "version": "1.0.0",
@@ -12,6 +12,14 @@
       "ios",
       "android",
       "web"
-    ]
+    ],
+    "ios": {
+      "bundleIdentifier": "com.eco.economizze",
+      "buildNumber": "1.0.0"
+    },
+    "android": {
+      "package": "com.eco.economizze",
+      "versionCode": 1
+    }
   }
 }
