@@ -10,7 +10,7 @@ import EcoInput from '../components/EcoInput';
 import Reflux from 'reflux'
 import UserStore from '../stores/UserStore'
 import { UserActions } from '../stores/EcoActions'
-import { Host } from '../../Host'
+import { Host, FacebookID, Header } from '../../Host'
 import * as Facebook from 'expo-facebook';
 
 const { width, height } = Dimensions.get('window');
@@ -23,13 +23,26 @@ export default class LoginScreen extends Reflux.Component {
     this.navigateToNumberVerification = this.navigateToNumberVerification.bind(this);
     this.navigateToForgotPass = this.navigateToForgotPass.bind(this);
     this._login = this._login.bind(this)
+    this._facebookLogin = this._facebookLogin.bind(this)
+    this._loginError = this._loginError.bind(this)
+    this.navigateToHome = this.navigateToHome.bind(this)
     this.state = {
       email: '',
       password: '',
       fontLoaded: false,
-      loginText: 'Entrar'
+      loginText: 'Entrar',
+      facebookText: 'Entrar com o Facebook',
+      loading: false
     }
     this.store = UserStore
+  }
+
+  _loginError(err) {
+      Alert.alert('Ops! Houve um problema no login', err.message)
+      this.setState({
+        loading: false,
+        facebookText: 'Entrar com o Facebook'
+      })
   }
 
   async componentDidMount() {
@@ -50,23 +63,47 @@ export default class LoginScreen extends Reflux.Component {
   });
 
   async _facebookLogin() {
+    const cb = this.navigateToHome
     try {
-      await Facebook.initializeAsync('444619536348782')
+      this.setState({
+        loading: true,
+        facebookText: 'Entrando...'
+      })
+      await Facebook.initializeAsync(FacebookID)
       const {
         type,
         token,
-        expires,
-        permissions,
-        declinedPermissions,
       } = await Facebook.logInWithReadPermissionsAsync({
-        permissions: ['public_profile'],
+        permissions: ['public_profile', 'user_birthday', 'email', 'user_hometown', 'user_gender', 'user_location'],
       });
       if (type === 'success') {
+        //const cb = this.navigateToHome
         // Get the user's name using Facebook's Graph API
-        const response = await fetch(`https://graph.facebook.com/me?access_token=${token}`);
-        Alert.alert('Logged in!', `Hi ${(await response.json()).name}!`);
+        fetch(`https://graph.facebook.com/me?fields=name,email,birthday,hometown,gender,location&access_token=${token}`)
+        .then(u => u.json())
+        .then(user => {
+          //console.log(user)
+          fetch(`${Host}auth/login`, {
+            headers: Header,
+            method: 'POST',
+            body: JSON.stringify({
+              name: user.name,
+              email: user.email,
+              password: user.id,
+              facebook_id: user.id,
+              gender: user.gender,
+              city: user.location.name,
+              birth_date: user.birthday
+            })
+          }).then(r => r.json())
+          .then(response => {cb(response)})
+          .catch(this._loginError)
+        }).catch(this._loginError)
       } else {
-        // type === 'cancel'
+        this.setState({
+          loading: false,
+          facebookText: 'Entrar com o Facebook'
+        })
       }
     } catch ({ message }) {
       alert(`Facebook Login Error: ${message}`);
@@ -85,31 +122,34 @@ export default class LoginScreen extends Reflux.Component {
         password: this.state.password
       }
       this.setState({
-        loginText: 'Entrando...'
+        loginText: 'Entrando...',
+        loading: true
       })
-      fetch(Host + 'auth/login', {
+      fetch(`${Host}auth/login`, {
         method: 'POST',
-        headers: {
-          'Accept': 'application/json',
-          'Content-Type': 'application/json'
-        },  
+        headers: Header,  
         body: JSON.stringify(user)
       }).then(response => response.json()).then(json => {
         if(json.statusCode == 401) {
           Alert.alert('Login ou senha incorretos', 'Verifique se as informações digitadas estão corretas e tente novamente')
           this.setState({
-            loginText: 'Entrar'
+            loginText: 'Entrar',
+            loading: false
           })
         } else {
-          const token = json.accessToken
-          const user = json.data
-          UserActions.loginAction(user, token)
-          const { navigate } = this.props.navigation
-          navigate('Home')
+          this.navigateToHome(json)
         }
       })
-      .catch(err => console.log(err))
+      .catch(this._loginError)
     }
+  }
+
+  navigateToHome(loginResult) {
+    const token = loginResult.accessToken
+    const user = loginResult.data
+    UserActions.loginAction(user, token)
+    const { navigate } = this.props.navigation
+    navigate('Home')
   }
 
   navigateToSignUp() {
@@ -146,12 +186,14 @@ export default class LoginScreen extends Reflux.Component {
           </View>
           <Text style={styles.ForgotPass} onPress={this.navigateToForgotPass}>Esqueceu sua senha?</Text>
 
-          <View style={{ alignSelf: 'center', marginTop: 40 }}>
-            <EcoButton text={this.state.loginText} onPress={this._login} />
-            <EcoButton text="Entrar com o Facebook" onPress={this._facebookLogin} />
+          <View style={{ alignSelf: 'center', marginTop: 20 }}>
+            <EcoButton disabled={this.state.loading} text={this.state.loginText} onPress={this._login}/>
+          </View>
+          <View style={{ alignSelf: 'center', marginTop: 5 }}>
+            <EcoButton text={this.state.facebookText} disabled={this.state.loading} onPress={this._facebookLogin}/>
           </View>
 
-          <View style={{ flex: 1, justifyContent: 'flex-end', width: width - 40, alignSelf: 'center', bottom: 20 }}>
+          <View style={{ flex: 1, justifyContent: 'flex-end', width: width - 40, alignSelf: 'center', bottom: 15 }}>
             <Text style={styles.SingUp}>Não tem uma conta? <Text style={styles.SingUpLink} onPress={this.navigateToSignUp}>Cadastre-se</Text></Text>
           </View>
         </View>
@@ -186,7 +228,7 @@ const styles = StyleSheet.create({
 
   description: {
     color: theme.colors.caption,
-    fontSize: 16,
+    fontSize: 14,
     marginTop: 5,
     fontFamily: 'montserrat-regular',
   },
