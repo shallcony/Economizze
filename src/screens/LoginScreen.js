@@ -11,6 +11,7 @@ import Reflux from 'reflux'
 import UserStore from '../stores/UserStore'
 import { UserActions } from '../stores/EcoActions'
 import { Host } from '../../Host'
+import * as Facebook from 'expo-facebook';
 
 const { width, height } = Dimensions.get('window');
 
@@ -47,6 +48,30 @@ export default class LoginScreen extends Reflux.Component {
     headerTransparent: true,
     headerLeft: () => <BackButton color={theme.colors.title} onPress={() => navigation.goBack(null)} />
   });
+
+  async _facebookLogin() {
+    try {
+      await Facebook.initializeAsync('444619536348782')
+      const {
+        type,
+        token,
+        expires,
+        permissions,
+        declinedPermissions,
+      } = await Facebook.logInWithReadPermissionsAsync({
+        permissions: ['public_profile'],
+      });
+      if (type === 'success') {
+        // Get the user's name using Facebook's Graph API
+        const response = await fetch(`https://graph.facebook.com/me?access_token=${token}`);
+        Alert.alert('Logged in!', `Hi ${(await response.json()).name}!`);
+      } else {
+        // type === 'cancel'
+      }
+    } catch ({ message }) {
+      alert(`Facebook Login Error: ${message}`);
+    }
+  }
 
   _login() {
     if( this.state.email.length == 0 || this.state.password.length == 0 ) {
@@ -123,6 +148,7 @@ export default class LoginScreen extends Reflux.Component {
 
           <View style={{ alignSelf: 'center', marginTop: 40 }}>
             <EcoButton text={this.state.loginText} onPress={this._login} />
+            <EcoButton text="Entrar com o Facebook" onPress={this._facebookLogin} />
           </View>
 
           <View style={{ flex: 1, justifyContent: 'flex-end', width: width - 40, alignSelf: 'center', bottom: 20 }}>
