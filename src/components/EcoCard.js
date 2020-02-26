@@ -11,7 +11,7 @@ const { width } = Dimensions.get('window');
 class EcoCard extends Component {
   render() {
     return (
-      <TouchableOpacity activeOpacity={0.8} style={{}}>
+      <TouchableOpacity activeOpacity={0.8} style={{ marginRight: 10 }}>
         <ImageBackground
           style={[styles.flex, styles.destination, styles.shadow]}
           imageStyle={{ borderRadius: theme.sizes.radius }}
@@ -21,13 +21,13 @@ class EcoCard extends Component {
             <Text style={styles.cardTitle}>
               {this.props.title}
             </Text>
-            <View style={[styles.row, { justifyContent: 'space-between', alignItems: 'flex-end', }]}>
-              <Text style={{ color: theme.colors.caption, fontFamily: 'montserrat-regular' }}>
+            <View style={[styles.row, { justifyContent: 'space-between', alignItems: 'flex-end', marginTop: 5, marginBottom: 5 }]}>
+              <Text style={{ color: theme.colors.caption, fontFamily: 'montserrat-regular', fontSize: 10, textTransform: 'capitalize' }}>
                 {this.props.location}
               </Text>
               <Icon name="ios-arrow-forward" size={width * 0.04} color={theme.colors.caption} />
             </View>
-            <View style={{ marginTop: 5 }}>
+            <View style={{ marginBottom: 40 }}>
               <EcoRating size={15} />
             </View>
           </View>
@@ -61,9 +61,10 @@ const styles = StyleSheet.create({
     elevation: 8
   },
   cardTitle: {
-    fontSize: width * 0.042,
+    fontSize: width * 0.035,
     color: theme.colors.title,
-    fontFamily: 'montserrat-bold'
+    fontFamily: 'montserrat-bold',
+    textTransform: 'capitalize'
   },
   destinationInfo: {
     position: 'absolute',

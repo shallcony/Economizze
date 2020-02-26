@@ -2,8 +2,9 @@
   "devToolsPort": 19002,
   "expoServerPort": 19000,
   "packagerPort": 19001,
-  "packagerPid": 5572,
-  "expoServerNgrokUrl": "https://f6-36t.jjs4ntos.economizze.exp.direct",
-  "packagerNgrokUrl": "https://packager.f6-36t.jjs4ntos.economizze.exp.direct",
-  "ngrokPid": 2052
+  "packagerPid": 12960,
+  "expoServerNgrokUrl": "https://f6-36t.anonymous.economizze.exp.direct",
+  "packagerNgrokUrl": "https://packager.f6-36t.anonymous.economizze.exp.direct",
+  "ngrokPid": 16048,
+  "webpackServerPort": null
 }

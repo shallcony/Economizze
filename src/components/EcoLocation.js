@@ -1,7 +1,7 @@
-import React, { Component } from 'react'
+import React from 'react'
 import { AppLoading } from 'expo';
 import * as Font from 'expo-font';
-import { Text, StyleSheet, View, TouchableOpacity } from 'react-native'
+import { Text, View, TouchableOpacity } from 'react-native'
 import Icon from 'react-native-vector-icons/Ionicons';
 import Reflux from 'reflux'
 import UserStore from '../stores/UserStore'

@@ -21,6 +21,6 @@ export const getGeoLocation = async() => {
         const street_number = geoResult.results[0].address_components[0].short_name
         const route = geoResult.results[0].address_components[1].short_name
         const sublocality = geoResult.results[0].address_components[2].short_name
-        UserActions.geolocationAction(`${route} ${street_number}, ${sublocality}`, geoResult)
+        UserActions.geolocationAction(`${route} ${street_number}, ${sublocality}`, location.coords)
     })
 }

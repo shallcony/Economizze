@@ -1,17 +1,20 @@
 import React from "react";
 import { AppLoading } from 'expo';
 import * as Font from 'expo-font';
-import { View, Text, StyleSheet, SafeAreaView, Platform, StatusBar, ScrollView, Dimensions } from "react-native";
+import { View, Text, StyleSheet, SafeAreaView, Platform, StatusBar, ScrollView, Dimensions, ActivityIndicator } from "react-native";
 import EcoProduct from '../../components/EcoProduct';
 import * as theme from '../../../theme'
 import EcoSearch from "../../components/EcoSearch";
-import EcoCard from "../../components/EcoCard";
 import EcoLocation from "../../components/EcoLocation";
 import { Badge, SubTitle } from '../../appearance/styles';
 import UserStore from '../../stores/UserStore'
+import EstablishmentStore from '../../stores/EstablishmentStore'
 import Reflux from 'reflux'
 import { getGeoLocation } from '../../services/GeoLocation'
 import { withNavigation } from 'react-navigation';
+import { getEstablishments } from '../../services/Establishments'
+import { EstablishmentActions } from '../../stores/EcoActions'
+import EcoCard from "../../components/EcoCard"
 
 const { height, width } = Dimensions.get('window')
 
@@ -19,11 +22,12 @@ class TabHome extends Reflux.Component {
 
     constructor(props) {
         super(props);
-        this.navigateToScan = this.navigateToScan.bind(this);
+        this.navigateToScan = this.navigateToScan.bind(this)
+        this._loadEstablishments = this._loadEstablishments.bind(this)
         this.state = {
-            fontLoaded: false,
+            fontLoaded: false
         }
-        this.store = UserStore
+        this.stores = [UserStore, EstablishmentStore]       
     }
 
     navigateToScan() {
@@ -44,10 +48,55 @@ class TabHome extends Reflux.Component {
         if (Platform.OS == 'android') {
             this.startHeaderHeight = 100 + StatusBar.currentHeight
         }
-        await getGeoLocation()
+        await getGeoLocation()       
+        const establishments = await getEstablishments(this.state.accessToken, {
+            meters: 10000,
+            latitude: this.state.location.latitude,
+            longitude: this.state.location.longitude
+        })
+        EstablishmentActions.loadAction(establishments)
+        //this._loadEstablishments()
+    }
+
+    _loadEstablishments() {
+        let estComponents = []
+        if( this.state.aroundEst.length <= 0 ) {
+            estComponents.push(
+                <View>
+                    <Text style={{ color: '#BCCCD4', marginBottom: 2, fontSize: 12, fontFamily: 'montserrat-regular' }}> 
+                        Que pena, não encontramos nenhum estabelecimento próximo a você.
+                    </Text>
+                    <View style={{marginTop: 12}}>
+                        <Text style={{ color: '#BCCCD4', fontSize: 13, fontFamily: 'montserrat-regular', fontWeight: 'bold' }}>
+                           Tive uma ideia! O que acha de se tornar um super-herói dos preços baixos e ler algumas notas fiscais da sua região?
+                        </Text>
+                    </View>
+                </View>
+            )
+        } else {
+            for(let i = 0; i < this.state.aroundEst.length; i++) {
+                estComponents.push(
+                    <EcoCard key={i}
+                        cardImage={{ uri: this.state.aroundEst[i].logo ?? "https://images.pexels.com/photos/1260305/pexels-photo-1260305.jpeg?auto=compress&cs=tinysrgb&h=750&w=1260" }}
+                        title={this.state.aroundEst[i].name}
+                        location={this.state.aroundEst[i].address}
+                    />
+                )
+            }    
+            estComponents = <ScrollView horizontal={true} showsHorizontalScrollIndicator={false}>
+                                {estComponents}
+                            </ScrollView>
+        }
+        this.setState({
+            estComponents: estComponents,
+            loadingEstablishments: false
+        })
     }
 
     render() {
+        if(this.state.loadingEstablishments) {
+            this._loadEstablishments()
+        }
         if (this.state.fontLoaded) {
             return (
                 <SafeAreaView style={styles.container}>
@@ -82,11 +131,9 @@ class TabHome extends Reflux.Component {
                                 </ScrollView>
                                 <View style={{ paddingHorizontal: 20, flex: 1, marginTop: 30 }}>
                                     <Text style={SubTitle(width)}>Supermercados próximo a você.</Text>
-                                    <EcoCard
-                                        cardImage={{ uri: "https://images.pexels.com/photos/1260305/pexels-photo-1260305.jpeg?auto=compress&cs=tinysrgb&h=750&w=1260" }}
-                                        title="Melhor Opção"
-                                        location="Colinas de pituaçu"
-                                    />
+                                    {  this.state.loadingEstablishments ?
+                                        <ActivityIndicator size="large" color={theme.colors.active} style={{marginTop: 25}} /> : this.state.estComponents
+                                    }
                                 </View>
 
                                 <View style={{ marginTop: 60 }}>
