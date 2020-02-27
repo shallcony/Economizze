@@ -1,10 +1,10 @@
 {
   "devToolsPort": 19002,
-  "expoServerPort": 19000,
-  "packagerPort": 19001,
-  "packagerPid": 4936,
-  "expoServerNgrokUrl": "https://9n-mhq.anonymous.economizze.exp.direct",
-  "packagerNgrokUrl": "https://packager.9n-mhq.anonymous.economizze.exp.direct",
-  "ngrokPid": 12880,
+  "expoServerPort": null,
+  "packagerPort": null,
+  "packagerPid": null,
+  "expoServerNgrokUrl": null,
+  "packagerNgrokUrl": null,
+  "ngrokPid": null,
   "webpackServerPort": null
 }
