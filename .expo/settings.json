@@ -1,8 +1,8 @@
 {
+  "urlRandomness": "9n-mhq",
   "hostType": "lan",
   "lanType": "ip",
   "dev": true,
   "minify": false,
-  "urlRandomness": "f6-36t",
   "https": false
 }

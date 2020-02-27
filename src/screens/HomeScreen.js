@@ -1,6 +1,5 @@
 import React from 'react';
-import { Image, StyleSheet } from 'react-native';
-//import { createAppContainer, ThemeColors } from 'react-navigation';
+import { Image } from 'react-native';
 import { createBottomTabNavigator } from 'react-navigation-tabs';
 import TabHome from '../screens/Tabs/TabHome'
 import TabExplorer from '../screens/Tabs/TabExplorer';
@@ -31,9 +30,11 @@ const TabNavigator = createBottomTabNavigator({
 	},
 	ScanBtn: {
 		screen: ScanScreen, // Tela vazia 
-		navigationOptions: () => ({
-			tabBarIcon: <AddButton /> // componente do botão Plus 
-		})
+		navigationOptions: () => {
+			return {
+				tabBarIcon: <AddButton /> // componente do botão Plus 
+			}
+		}
 	},
 	Spending: {
 		screen: TabSpending,

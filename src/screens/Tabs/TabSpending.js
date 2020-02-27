@@ -5,9 +5,7 @@ import { AppLoading, Font } from 'expo';
 import Icon from 'react-native-vector-icons/Ionicons';
 import * as theme from '../../../theme';
 import LottieView from "lottie-react-native";
-import Header from '../../components/Header';
-import EcoListItem from "../../components/EcoListItem";
-import AddButton from "../../components/AddButton/index";
+import { HeaderContainer, Title, HeaderDescription, ColorfulTitle } from '../../components/Header/styles';
 
 class Profile extends Component {
 
@@ -37,7 +35,10 @@ class Profile extends Component {
     render() {
         return (
             <View style={styles.container}>
-                <Header />
+                <HeaderContainer>
+                    <Title>Lista de <ColorfulTitle>compras</ColorfulTitle></Title>
+                    <HeaderDescription>Crie e gerencie suas listas</HeaderDescription>
+                </HeaderContainer>
                 <View style={styles.animationContainer}>
                     <LottieView
                         ref={animation => {
@@ -48,16 +49,17 @@ class Profile extends Component {
                             height: 300,
                         }}
                         source={require('../../assets/animations/list-empty.json')}
-                    // OR find more Lottie files @ https://lottiefiles.com/featured
-                    // Just click the one you like, place that file in the 'assets' folder to the left, and replace the above 'require' statement
-                    /></View>
+                    />
+                </View>
                 <View style={{ zIndex: 1, alignItems: "center" }}>
-                    <Text style={{ fontSize: 15, fontFamily: 'montserrat-semibold', color: theme.colors.secundary, marginBottom: 5 }}>Vamos economizar!</Text>
-                    <Text style={{ textAlign: "center", fontSize: 13, fontFamily: 'montserrat-regular', color: theme.colors.caption }}>Crie listas com produtos que você deseja compar e compare todos os preços.</Text>
+                    <Text style={{ fontSize: 15, fontFamily: 'montserrat-semibold', color: theme.colors.secundary, marginBottom: 5 }}>
+                        Vamos economizar!
+                    </Text>
+                    <Text style={{ textAlign: "center", fontSize: 13, fontFamily: 'montserrat-regular', color: theme.colors.caption }}>
+                        Crie listas com produtos que você deseja comprar e compare todos os preços.
+                    </Text>
                 </View>
-                <View style={{ justifyContent: 'flex-start', alignItems: 'flex-end', }}>
-                    <AddButton />
-                </View>
+
             </View>
         );
     }
@@ -72,5 +74,6 @@ const styles = StyleSheet.create({
     },
     animationContainer: {
         alignSelf: "center",
+        marginTop: 50
     }
 });

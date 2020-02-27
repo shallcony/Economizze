@@ -55,7 +55,7 @@ class TabHome extends Reflux.Component {
             longitude: this.state.location.longitude
         })
         EstablishmentActions.loadAction(establishments)
-        //this._loadEstablishments()
+        this._loadEstablishments()
     }
 
     _loadEstablishments() {
@@ -94,9 +94,6 @@ class TabHome extends Reflux.Component {
     }
 
     render() {
-        if(this.state.loadingEstablishments) {
-            this._loadEstablishments()
-        }
         if (this.state.fontLoaded) {
             return (
                 <SafeAreaView style={styles.container}>

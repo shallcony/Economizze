@@ -1,5 +1,4 @@
 import { createAppContainer } from 'react-navigation';
-import { createBottomTabNavigator } from 'react-navigation-tabs';
 import { createStackNavigator } from 'react-navigation-stack';
 import LoginScreen from './src/screens/LoginScreen';
 import SplashScreen from './src/screens/SplashScreen';
@@ -8,7 +7,7 @@ import ForgotPassScreen from './src/screens/ForgotPassScreen';
 import ScanScreen from './src/screens/ScanScreen';
 import HomeScreen from './src/screens/HomeScreen';
 import EstablishmentScreen from './src/screens/EstablishmentScreen';
-import * as theme from './theme'
+import DetectFoodScreen from './src/screens/DetectFoodScreen'
 
 const Routes = createStackNavigator(
     {
@@ -39,6 +38,12 @@ const Routes = createStackNavigator(
             },
             screen: ScanScreen,
         },
+        DetectFood: {
+            navigationOptions: {
+                headerShown: false
+            },
+            screen: DetectFoodScreen,
+        }
     },
     {
         initialRouteName: 'Login'

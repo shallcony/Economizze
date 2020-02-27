@@ -17,10 +17,10 @@ export const getGeoLocation = async() => {
     + location.coords.longitude + '&key=' + googleMapsKey;
     fetch(mapUrl)
     .then((response) => response.json())
-    .then((geoResult) => {
+    .then(async (geoResult) => {
         const street_number = geoResult.results[0].address_components[0].short_name
         const route = geoResult.results[0].address_components[1].short_name
         const sublocality = geoResult.results[0].address_components[2].short_name
-        UserActions.geolocationAction(`${route} ${street_number}, ${sublocality}`, location.coords)
+        await UserActions.geolocationAction(`${route} ${street_number}, ${sublocality}`, location.coords)
     })
 }
