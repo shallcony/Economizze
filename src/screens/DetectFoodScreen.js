@@ -5,7 +5,6 @@ import { ActivityIndicator, TouchableOpacity, View, Text, StyleSheet, Alert } fr
 import * as theme from '../../theme'
 import UserStore from '../stores/UserStore'
 import { Host } from '../../Host'
-import EcoProduct from '../components/EcoProduct'
 import Icon from 'react-native-vector-icons/Ionicons'
 
 export default class DetectFoodScreen extends Reflux.Component {
@@ -15,7 +14,9 @@ export default class DetectFoodScreen extends Reflux.Component {
         this.takePicture = this.takePicture.bind(this)
         this.state = {
             hasPermission: null,
-            categories: []
+            categories: [],
+            loading: false,
+            loadingPicture: false
         }
         this.store = UserStore
     }
@@ -28,7 +29,13 @@ export default class DetectFoodScreen extends Reflux.Component {
     }
 
     async takePicture() {
+        this.setState({
+          loadingPicture: true
+        })
         const picture = await this.camera.takePictureAsync({base64:true, quality: 0.1})
+        this.setState({
+          loading: true
+        })
         const p = await fetch(`${Host}shopping-list-products/detect`, {
             method: 'POST',
             headers: {
@@ -39,6 +46,12 @@ export default class DetectFoodScreen extends Reflux.Component {
                 image: picture.base64
             })
         }).then(result => result.json())
+        .catch(err => {
+          this.setState({
+            loading: false
+          })
+        })
+        console.log('Caregou')
         let categories = []
         if(p) {
           if(p.length > 0) {
@@ -47,9 +60,13 @@ export default class DetectFoodScreen extends Reflux.Component {
             }
           }
         }
+        
         this.setState({
-          categories: categories
+          categories: categories,
+          loading: false,
+          loadingPicture: false
         })
+        console.log('para com o loading! ' + this.state.loading)
         Alert.alert('Hora de pesquisar!', `Identificamos que este produto se encaixa nas categorias ${categories.join(', ')}, acertamos?`,
           [
             {text: 'Sim, pesquisar', onPress: () => console.log('pesquisando')},
@@ -61,14 +78,44 @@ export default class DetectFoodScreen extends Reflux.Component {
           ],
           {cancelable: false}
         )
+
     }
 
     render() {
         if(this.state.hasPermission === null) {
-            return <ActivityIndicator size="large" color={theme.colors.active}/>
+            return (
+              <View
+                    style={{
+                        flex: 1,
+                        flexDirection: 'column',
+                        alignItems: 'center',
+                        justifyContent: 'center'
+                    }}>
+                      <ActivityIndicator size="large" color={theme.colors.active}/>
+              </View>
+            )
+              
         }
-        if(this.state.hasPermission === false) {
-            return <Text>Precisamos da sua autorização para utilizar a camera :(</Text>
+        if( this.state.hasPermission === false ) {
+            return (
+              <View
+                style={{
+                  flex: 1,
+                  flexDirection: 'column',
+                  alignItems: 'center',
+                  justifyContent: 'center'
+              }}>
+                <Text>Precisamos da sua autorização para utilizar a camera :(</Text>
+              </View>
+            )
+        }
+        if(this.state.loading) {
+          return (
+            <View style={{flex: 1, flexDirection: 'column', justifyContent: 'center', alignItems: 'stretch'}}>
+              <ActivityIndicator size="large" color={theme.colors.active}/>
+              <Text style={{marginTop: 10, textAlign:'center'}}>Um instante, estamos identificando o seu objeto.</Text>
+            </View>
+          )
         }
         return (
             <Camera pictureSize="4:3" style={StyleSheet.absoluteFillObject} autoFocus={Camera.Constants.AutoFocus.on} ref={ref => {
@@ -79,23 +126,22 @@ export default class DetectFoodScreen extends Reflux.Component {
                         flex: 1,
                         backgroundColor: 'transparent',
                         flexDirection: 'row',
+                        position: 'absolute',
+                        bottom: 0
                     }}>
                     <View style={{
-                      width: 175,
-                      justifyContent: 'center',
+                      flex: 1,
                       alignItems: 'center',
-                      position:'absolute',
-                      bottom: 0,
-                      marginBottom: 20
+                      marginBottom: 20,
+                      flexDirection: 'column',
+                      justifyContent: 'space-between'
                     }}>
                       <TouchableOpacity
-                          style={{
-                          flex: 0.1,
-                          alignSelf: 'flex-end',
-                          alignItems: 'center',
-                          }}
+                          style={{backgroundColor: theme.colors.active, borderRadius: 35, width: 60, height: 60, alignItems: 'center', justifyContent: 'center'}}
                           onPress={this.takePicture}>
-                          <Icon type="Ionicons" name="md-search" size={35} color="white" />
+                          {
+                            this.state.loadingPicture ? <ActivityIndicator size="small" color='white'/> : <Icon type="Ionicons" name="md-search" size={35} color="white" />
+                          }
                       </TouchableOpacity>
                     </View>
 
