@@ -58,21 +58,18 @@ export default class DetectFoodScreen extends Reflux.Component {
         if(p) {
           if(p.length > 0) {
             for (const c of p[0].classifiers[0].classes) {
-              if( c.indexOf('cor ') == -1 ) {
+              if( !c.class.includes('cor ')) {
                 categories.push(c.class.toLowerCase())
               }
             }
           }
         }
+        this.setState({loadingPicture: false, loading: false})
         if( categories.length > 0 ) {
-          this.setState({
-            categories: categories,
-            loading: false,
-            loadingPicture: false
-          })
+          this.setState({ categories: categories })
           Alert.alert('Hora de pesquisar!', `Identificamos que este produto se encaixa nas categorias ${categories.join(', ')}, acertamos?`,
             [
-              { text: 'Sim, pesquisar', onPress: () => this.search },
+              { text: 'Sim, pesquisar', onPress: this.search },
               {
                 text: 'Não',
                 style: 'cancel',

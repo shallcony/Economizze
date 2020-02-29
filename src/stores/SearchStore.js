@@ -5,11 +5,11 @@ export default class SearchStore extends Store {
 
     constructor() {
         super()
-        this.listenables = SearchActions
         this.state = {
             categories: [],
             text: ''
         }
+        this.listenable = SearchActions
     }
 
     onSearchAction(_categories, _text = '') {

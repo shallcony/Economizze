@@ -1,5 +1,5 @@
 import { Store } from 'reflux'
-import { UserActions } from '../stores/EcoActions'
+import { UserActions } from './EcoActions'
 
 export default class UserStore extends Store {
 

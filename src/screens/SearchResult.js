@@ -2,10 +2,13 @@ import React from 'react'
 import Reflux from 'reflux'
 import { View, ActivityIndicator, Text } from 'react-native'
 import { centerOnScreen } from '../appearance/styles'
+import UserStore from './../stores/UserStore'
+import SearchStore from './../stores/SearchStore'
+import * as theme from '../../theme'
 
 export default class SearchResult extends Reflux.Component {
 
-    constructor() {
+    constructor(props) {
         super(props)
         this.state = {
             results: null
@@ -14,7 +17,7 @@ export default class SearchResult extends Reflux.Component {
     }
 
     componentDidMount() {
-        
+
     }
 
     render() {
