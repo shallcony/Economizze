@@ -9,7 +9,7 @@ export default class SearchStore extends Store {
             categories: [],
             text: ''
         }
-        this.listenable = SearchActions
+        this.listenables = SearchActions
     }
 
     onSearchAction(_categories, _text = '') {
