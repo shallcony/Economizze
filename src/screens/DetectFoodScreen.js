@@ -6,36 +6,40 @@ import * as theme from '../../theme'
 import UserStore from '../stores/UserStore'
 import { Host } from '../../Host'
 import Icon from 'react-native-vector-icons/Ionicons'
+import { centerOnScreen } from './../appearance/styles'
 
 export default class DetectFoodScreen extends Reflux.Component {
 
     constructor(props) {
-        super(props)
-        this.takePicture = this.takePicture.bind(this)
-        this.state = {
-            hasPermission: null,
-            categories: [],
-            loading: false,
-            loadingPicture: false
-        }
-        this.store = UserStore
+      super(props)
+      this.takePicture = this.takePicture.bind(this)
+      this.search = this.search.bind(this)
+      this.state = {
+          hasPermission: null,
+          categories: [],
+          loading: false,
+          loadingPicture: false
+      }
+      this.store = UserStore
     }
 
     async componentDidMount() {
-        const { status } = await Camera.requestPermissionsAsync()
-        this.setState({
-            hasPermission: status === 'granted'
-        })
+      const { status } = await Camera.requestPermissionsAsync()
+      this.setState({
+          hasPermission: status === 'granted'
+      })
+    }
+
+    async search() {
+      const { navigate } = this.props.navigation
+      navigate('SearchResult')
     }
 
     async takePicture() {
-        this.setState({
-          loadingPicture: true
-        })
+        let categories = []
+        this.setState({ loadingPicture: true })
         const picture = await this.camera.takePictureAsync({base64:true, quality: 0.1})
-        this.setState({
-          loading: true
-        })
+        this.setState({ loading: true })
         const p = await fetch(`${Host}shopping-list-products/detect`, {
             method: 'POST',
             headers: {
@@ -46,55 +50,48 @@ export default class DetectFoodScreen extends Reflux.Component {
                 image: picture.base64
             })
         }).then(result => result.json())
-        .catch(err => {
-          this.setState({
-            loading: false
+          .catch(err => {
+            this.setState({
+              loading: false
+            })
           })
-        })
-        console.log('Caregou')
-        let categories = []
         if(p) {
           if(p.length > 0) {
             for (const c of p[0].classifiers[0].classes) {
+              if( c.indexOf('cor ') == -1 ) {
                 categories.push(c.class.toLowerCase())
+              }
             }
           }
         }
-        
-        this.setState({
-          categories: categories,
-          loading: false,
-          loadingPicture: false
-        })
-        console.log('para com o loading! ' + this.state.loading)
-        Alert.alert('Hora de pesquisar!', `Identificamos que este produto se encaixa nas categorias ${categories.join(', ')}, acertamos?`,
-          [
-            {text: 'Sim, pesquisar', onPress: () => console.log('pesquisando')},
-            {
-              text: 'Não',
-              onPress: () => console.log('não pesquisar'),
-              style: 'cancel',
-            },
-          ],
-          {cancelable: false}
-        )
-
+        if( categories.length > 0 ) {
+          this.setState({
+            categories: categories,
+            loading: false,
+            loadingPicture: false
+          })
+          Alert.alert('Hora de pesquisar!', `Identificamos que este produto se encaixa nas categorias ${categories.join(', ')}, acertamos?`,
+            [
+              { text: 'Sim, pesquisar', onPress: () => this.search },
+              {
+                text: 'Não',
+                style: 'cancel',
+              },
+            ],
+            {cancelable: false}
+          )
+        } else {
+          Alert.alert('Mas o que é isso?!', 'Este objeto não se parece com nada que já vi. Que tal tentar por outro ângulo?')
+        }
     }
 
     render() {
         if(this.state.hasPermission === null) {
             return (
-              <View
-                    style={{
-                        flex: 1,
-                        flexDirection: 'column',
-                        alignItems: 'center',
-                        justifyContent: 'center'
-                    }}>
-                      <ActivityIndicator size="large" color={theme.colors.active}/>
+              <View style={centerOnScreen}>
+                <ActivityIndicator size="large" color={theme.colors.active}/>
               </View>
             )
-              
         }
         if( this.state.hasPermission === false ) {
             return (

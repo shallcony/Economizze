@@ -8,6 +8,7 @@ import ScanScreen from './src/screens/ScanScreen';
 import HomeScreen from './src/screens/HomeScreen';
 import EstablishmentScreen from './src/screens/EstablishmentScreen';
 import DetectFoodScreen from './src/screens/DetectFoodScreen'
+import SearchResult from './src/screens/SearchResult'
 
 const Routes = createStackNavigator(
     {
@@ -43,6 +44,9 @@ const Routes = createStackNavigator(
                 headerShown: false
             },
             screen: DetectFoodScreen,
+        },
+        SearchResult: {
+            screen: SearchResult
         }
     },
     {

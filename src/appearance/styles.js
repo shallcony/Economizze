@@ -20,3 +20,10 @@ export const SubTitle = (width) => {
         marginBottom: 10 
     }
 }
+
+export const centerOnScreen = {
+    flex: 1,
+    flexDirection: 'column',
+    alignItems: 'center',
+    justifyContent: 'center'
+}

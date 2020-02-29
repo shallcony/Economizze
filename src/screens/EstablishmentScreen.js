@@ -1,12 +1,10 @@
 import React from 'react'
 import { AppLoading } from 'expo';
 import * as Font from 'expo-font';
-import { StyleSheet, View, Text, Alert, Dimensions, Platform, ImageBackground, Image, ScrollView, TouchableOpacity } from 'react-native'
+import { StyleSheet, View, Text, Dimensions, ImageBackground, Image, ScrollView, TouchableOpacity } from 'react-native'
 import BackButton from '../components/BackButton';
 import * as theme from '../../theme';
 import { Icon, Input, Item } from 'native-base';
-import * as establishment from './Establishments/establishment';
-import AddButton from '../components/AddButton';
 
 const { width, height } = Dimensions.get('window');
 
