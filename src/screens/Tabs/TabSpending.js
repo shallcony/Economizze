@@ -1,9 +1,6 @@
 import React from "react";
 import Reflux from 'reflux';
-import { View, Text, StyleSheet, TouchableOpacity, Modal, TouchableHighlight, Alert, ScrollView } from "react-native";
-import { getStatusBarHeight } from 'react-native-iphone-x-helper';
-import { AppLoading, Font } from 'expo';
-import Icon from 'react-native-vector-icons/Ionicons';
+import { View, Text, StyleSheet, Alert, TouchableOpacity, FlatList, Dimensions, ScrollView } from "react-native";
 import * as theme from '../../../theme';
 import { Host } from '../../../Host';
 import LottieView from "lottie-react-native";
@@ -12,24 +9,20 @@ import DialogInput from 'react-native-dialog-input'
 import UserStore from '../../stores/UserStore'
 import ShoppingListStore from '../../stores/ShoppingListStore'
 import { ShoppingListActions } from '../../stores/EcoActions'
+import Icon from 'react-native-vector-icons/Ionicons'
+import { withNavigation } from 'react-navigation'
 
-export default class TabSpending extends Reflux.Component {
+const { width } = Dimensions.get('window');
+
+
+class TabSpending extends Reflux.Component {
 
     constructor(props) {
         super(props)
         this.createShoppingList = this.createShoppingList.bind(this)
+        this.navigateToSingle = this.navigateToSingle.bind(this)
         this.stores = [UserStore, ShoppingListStore]
     }
-
-    /*async componentDidMount() {
-        await Font.loadAsync({
-            'montserrat-regular': require('../../assets/fonts/Montserrat-Regular.ttf'),
-            'montserrat-medium': require('../../assets/fonts/Montserrat-Medium.ttf'),
-            'montserrat-semibold': require('../../assets/fonts/Montserrat-SemiBold.ttf'),
-            'montserrat-bold': require('../../assets/fonts/Montserrat-Bold.ttf'),
-        });
-        this.setState({ fontLoaded: true });
-    }*/
 
     componentDidMount() {
         if( this.animation ) {
@@ -63,22 +56,11 @@ export default class TabSpending extends Reflux.Component {
         }
     }
 
-    loadShoppingLists() {
-        let components = []
-        if( this.state.shoppingLists.length > 0 ) {
-            for( const c of this.state.shoppingLists ) {
-                components.push(
-                    <View key={c._id}>
-                        <TouchableOpacity onPress={() => this.navigateToList(c._id)}>
-                            <Text>{c.title}</Text>
-                        </TouchableOpacity>
-                    </View>
-                )
-            }
-        }
-        return components;
+    navigateToSingle(id, _title) {
+        console.log('ola')
+        const { navigate } = this.props.navigation
+        navigate('ShoppingListSingle', {title: _title, listId: id})
     }
-
 
     render() {
         return (
@@ -121,14 +103,29 @@ export default class TabSpending extends Reflux.Component {
                     </View>
                     </>                    
                     : 
-                    <ScrollView style={styles.shoppingListContainer}>
-                        {this.loadShoppingLists()}
-                    </ScrollView>
+                    <FlatList
+                        style={styles.shoppingListContainer}
+                        data={this.state.shoppingLists}
+                        renderItem={({ item }) => (
+                            <TouchableOpacity onPress={ () => {
+                                this.navigateToSingle(item._id, item.title)
+                            }}>
+                                <View style={styles.listItem}>
+                                    <Icon color={theme.colors.gray} style={{marginRight: 9}} name="md-pricetags" size={ width * 0.06 }/>
+                                    <Text style={{textTransform: 'capitalize', color: theme.colors.caption, fontFamily: 'montserrat-regular'}}>{item.title}</Text>
+                                </View>
+                            </TouchableOpacity>
+                        )}
+                        keyExtractor={item => item._id}
+                    />
+                    
                 }
             </View>
         );
     }
 }
+
+export default withNavigation(TabSpending)
 
 const styles = StyleSheet.create({
     container: {
@@ -146,5 +143,16 @@ const styles = StyleSheet.create({
         position: 'relative',
         marginTop: 130,
         marginLeft: 20
+    },
+    listItem: {
+        flexDirection: 'row',
+        height: 60,
+        marginBottom: 10,
+        borderRadius: 6,
+        borderColor: 'gray',
+        borderWidth: 0.17,
+        paddingVertical: 19,
+        paddingHorizontal: 15,
+        width: width - 40
     }
 });

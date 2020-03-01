@@ -9,6 +9,7 @@ import HomeScreen from './src/screens/HomeScreen';
 import EstablishmentScreen from './src/screens/EstablishmentScreen';
 import DetectFoodScreen from './src/screens/DetectFoodScreen'
 import SearchResult from './src/screens/SearchResult'
+import ShoppingListScreen from './src/screens/ShoppingListScreen';
 
 const Routes = createStackNavigator(
     {
@@ -47,6 +48,12 @@ const Routes = createStackNavigator(
         },
         SearchResult: {
             screen: SearchResult
+        },
+        ShoppingListSingle: {
+            navigationOptions: {
+                headerShown: false
+            },
+            screen: ShoppingListScreen
         }
     },
     {

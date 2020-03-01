@@ -13,7 +13,7 @@ import Reflux from 'reflux'
 import { getGeoLocation } from '../../services/GeoLocation'
 import { withNavigation } from 'react-navigation';
 import { getEstablishments } from '../../services/Establishments'
-import { EstablishmentActions } from '../../stores/EcoActions'
+import { EstablishmentActions, ShoppingListActions } from '../../stores/EcoActions'
 import EcoCard from "../../components/EcoCard"
 
 const { height, width } = Dimensions.get('window')
@@ -55,6 +55,7 @@ class TabHome extends Reflux.Component {
             longitude: this.state.location.longitude
         })
         EstablishmentActions.loadAction(establishments)
+        ShoppingListActions.loadLists(this.state.accessToken)
         this._loadEstablishments()
     }
 
