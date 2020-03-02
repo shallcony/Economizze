@@ -11,13 +11,13 @@ const { width } = Dimensions.get('window');
 class EcoCard extends Component {
   render() {
     return (
-      <TouchableOpacity activeOpacity={0.8} style={{ marginRight: 10 }}>
+      <TouchableOpacity activeOpacity={0.8} style={{backgroundColor: 'white'}}>
         <ImageBackground
-          style={[styles.flex, styles.destination, styles.shadow]}
+          style={[styles.flex, styles.destination]}
           imageStyle={{ borderRadius: theme.sizes.radius }}
           source={this.props.cardImage}
         >
-          <View style={[styles.column, styles.destinationInfo, styles.shadow]}>
+          <View style={[styles.column, styles.destinationInfo]}>
             <Text style={styles.cardTitle}>
               {this.props.title}
             </Text>
@@ -75,15 +75,6 @@ const styles = StyleSheet.create({
     right: theme.sizes.padding,
     left: theme.sizes.padding,
     backgroundColor: theme.colors.white,
-  },
-  shadow: {
-    shadowColor: theme.colors.black,
-    shadowOffset: {
-      width: 0,
-      height: 6,
-    },
-    shadowOpacity: 0.05,
-    shadowRadius: 10,
   },
   dots: {
     width: 10,
