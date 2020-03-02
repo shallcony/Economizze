@@ -8,8 +8,8 @@ export default class EstablishmentStore extends Store {
         super()
         this.state = {
             aroundEst: [],
-            estComponents: [],
-            loadingEstablishments: true
+            //estComponents: [],
+            //loadingEstablishments: true
         }
         this.listenables = EstablishmentActions
     }
@@ -17,7 +17,7 @@ export default class EstablishmentStore extends Store {
     onLoadAction(establishments) {
         this.setState({
             aroundEst: establishments,
-            loadingEstablishments: true
+            //loadingEstablishments: true
         })
     }
 

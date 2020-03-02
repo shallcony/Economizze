@@ -1,10 +1,10 @@
 {
   "devToolsPort": 19002,
-  "expoServerPort": 19000,
-  "packagerPort": 19001,
-  "packagerPid": 7664,
-  "expoServerNgrokUrl": "https://qc-wh8.anonymous.economizze.exp.direct",
-  "packagerNgrokUrl": "https://packager.qc-wh8.anonymous.economizze.exp.direct",
-  "ngrokPid": 10968,
+  "expoServerPort": null,
+  "packagerPort": null,
+  "packagerPid": null,
+  "expoServerNgrokUrl": null,
+  "packagerNgrokUrl": null,
+  "ngrokPid": null,
   "webpackServerPort": null
 }

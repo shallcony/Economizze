@@ -8,7 +8,7 @@ export const getGeoLocation = async() => {
     let { status } = await Permissions.askAsync(Permissions.LOCATION);
     if (status !== 'granted') {
         Alert.alert(
-            'Não precisa se esconder', 
+            'Não precisa se esconder',
             'Para conseguirmos localizar os produtos mais baratos precisamos saber onde você está. Ative o seu GPS :)'
         )
     }
@@ -22,5 +22,6 @@ export const getGeoLocation = async() => {
         const route = geoResult.results[0].address_components[1].short_name
         const sublocality = geoResult.results[0].address_components[2].short_name
         await UserActions.geolocationAction(`${route} ${street_number}, ${sublocality}`, location.coords)
+        return {address: `${route} ${street_number}, ${sublocality}`}
     })
 }

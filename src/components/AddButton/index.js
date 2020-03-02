@@ -34,9 +34,8 @@ class AddButton extends Reflux.Component {
                 //this.navigateToShoppingListScan()
                 ShoppingListActions.showDialog()
             break
-            /*default:
+            default:
                 this.navigateToScan()
-                */
         }
     }
 

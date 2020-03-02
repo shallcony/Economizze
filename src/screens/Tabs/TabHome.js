@@ -1,7 +1,7 @@
 import React from "react";
 import { AppLoading } from 'expo';
 import * as Font from 'expo-font';
-import { View, Text, StyleSheet, SafeAreaView, Platform, StatusBar, ScrollView, Dimensions, ActivityIndicator } from "react-native";
+import { View, Text, StyleSheet, SafeAreaView, Platform, StatusBar, ScrollView, Dimensions, ActivityIndicator, FlatList } from "react-native";
 import EcoProduct from '../../components/EcoProduct';
 import * as theme from '../../../theme'
 import EcoSearch from "../../components/EcoSearch";
@@ -15,6 +15,7 @@ import { withNavigation } from 'react-navigation';
 import { getEstablishments } from '../../services/Establishments'
 import { EstablishmentActions, ShoppingListActions } from '../../stores/EcoActions'
 import EcoCard from "../../components/EcoCard"
+import { Host } from '../../../Host'
 
 const { height, width } = Dimensions.get('window')
 
@@ -23,16 +24,17 @@ class TabHome extends Reflux.Component {
     constructor(props) {
         super(props);
         this.navigateToScan = this.navigateToScan.bind(this)
-        this._loadEstablishments = this._loadEstablishments.bind(this)
+        this.updateLocation = this.updateLocation.bind(this)
+        this.populateEstablishments = this.populateEstablishments.bind(this)
         this.state = {
             fontLoaded: false
         }
-        this.stores = [UserStore, EstablishmentStore]       
+        this.stores = [UserStore, EstablishmentStore]
     }
 
     navigateToScan() {
         const { navigate } = this.props.navigation;
-        navigate('Scan'); //Uso aquela constante para mandar à página Registry 
+        navigate('Scan'); //Uso aquela constante para mandar à página Registry
     }
 
     async componentDidMount() {
@@ -48,50 +50,52 @@ class TabHome extends Reflux.Component {
         if (Platform.OS == 'android') {
             this.startHeaderHeight = 100 + StatusBar.currentHeight
         }
-        await getGeoLocation()       
-        const establishments = await getEstablishments(this.state.accessToken, {
-            meters: 10000,
-            latitude: this.state.location.latitude,
-            longitude: this.state.location.longitude
+        getGeoLocation()
+        .then(async (l) => {
+            await this.updateLocation()
+            await getEstablishments(this.state.accessToken, {
+                meters: this.state.user.max_distance ?? 10000,
+                latitude: this.state.location.latitude,
+                longitude: this.state.location.longitude
+            })
+            .then(result => result.json())
+            .then(establishments => {this.populateEstablishments(establishments)})
+            .catch(err => console.log(err))
         })
-        EstablishmentActions.loadAction(establishments)
-        ShoppingListActions.loadLists(this.state.accessToken)
-        this._loadEstablishments()
+        .catch(async (err) => {
+          if( this.state.user.last_location ) {
+            await getEstablishments(this.state.accessToken, {
+                meters: this.state.user.max_distance ?? 10000,
+                latitude: this.state.last_location[1],
+                longitude: this.state.last_location[1]
+            })
+            .then(result => result.json())
+            .then(establishments => {this.populateEstablishments(establishments)})
+            .catch(err => console.log(err))
+          }
+        })
+        console.log(this.state.accessToken)
     }
 
-    _loadEstablishments() {
-        let estComponents = []
-        if( this.state.aroundEst.length <= 0 ) {
-            estComponents.push(
-                <View>
-                    <Text style={{ color: '#BCCCD4', marginBottom: 2, fontSize: 12, fontFamily: 'montserrat-regular' }}> 
-                        Que pena, não encontramos nenhum estabelecimento próximo a você.
-                    </Text>
-                    <View style={{marginTop: 12}}>
-                        <Text style={{ color: '#BCCCD4', fontSize: 13, fontFamily: 'montserrat-regular', fontWeight: 'bold' }}>
-                           Tive uma ideia! O que acha de se tornar um super-herói dos preços baixos e ler algumas notas fiscais da sua região?
-                        </Text>
-                    </View>
-                </View>
-            )
-        } else {
-            for(let i = 0; i < this.state.aroundEst.length; i++) {
-                estComponents.push(
-                    <EcoCard key={i}
-                        cardImage={{ uri: this.state.aroundEst[i].logo ?? "https://images.pexels.com/photos/1260305/pexels-photo-1260305.jpeg?auto=compress&cs=tinysrgb&h=750&w=1260" }}
-                        title={this.state.aroundEst[i].name}
-                        location={this.state.aroundEst[i].address}
-                    />
-                )
-            }    
-            estComponents = <ScrollView horizontal={true} showsHorizontalScrollIndicator={false}>
-                                {estComponents}
-                            </ScrollView>
-        }
-        this.setState({
-            estComponents: estComponents,
-            loadingEstablishments: false
+    populateEstablishments(establishments) {
+      console.log(establishments)
+      EstablishmentActions.loadAction(establishments)
+      ShoppingListActions.loadLists(this.state.accessToken)
+    }
+
+    async updateLocation() {
+      return fetch(`${Host}users/location`, {
+        method: 'PUT',
+        headers: {
+          Accept: 'application/json',
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${this.state.accessToken}`
+        },
+        body: JSON.stringify({
+          longitude: this.state.location.longitude,
+          latitude: this.state.location.latitude
         })
+      }).catch(err => console.log(err))
     }
 
     render() {
@@ -128,9 +132,34 @@ class TabHome extends Reflux.Component {
                                     </View>
                                 </ScrollView>
                                 <View style={{ paddingHorizontal: 20, flex: 1, marginTop: 30 }}>
-                                    <Text style={SubTitle(width)}>Supermercados próximo a você.</Text>
-                                    {  this.state.loadingEstablishments ?
-                                        <ActivityIndicator size="large" color={theme.colors.active} style={{marginTop: 25}} /> : this.state.estComponents
+                                    <Text style={SubTitle(width)}>Supermercados próximos a você.</Text>
+                                    {  this.state.aroundEst === null ?
+                                        <ActivityIndicator size="large" color={theme.colors.active} style={{marginTop: 25}} /> :
+                                        <FlatList
+                                            horizontal={true}
+                                            data={this.state.aroundEst}
+                                            showsHorizontalScrollIndicator={false}
+                                            renderItem={({item}) => (
+                                                <EcoCard
+                                                    cardImage={{ uri: item.logo ?? "https://images.pexels.com/photos/1260305/pexels-photo-1260305.jpeg?auto=compress&cs=tinysrgb&h=750&w=1260" }}
+                                                    title={item.name}
+                                                    location={item.address}
+                                                />
+                                            )}
+                                            keyExtractor={item => item._id}
+                                            ListEmptyComponent={()=>
+                                                (<View>
+                                                    <Text style={{ color: '#BCCCD4', marginBottom: 2, fontSize: 12, fontFamily: 'montserrat-regular' }}>
+                                                        Que pena, não encontramos nenhum estabelecimento próximo a você.
+                                                    </Text>
+                                                    <View style={{marginTop: 12}}>
+                                                        <Text style={{ color: '#BCCCD4', fontSize: 13, fontFamily: 'montserrat-regular', fontWeight: 'bold' }}>
+                                                        Tive uma ideia! O que acha de se tornar um super-herói dos preços baixos e ler algumas notas fiscais da sua região?
+                                                        </Text>
+                                                    </View>
+                                                </View>)
+                                            }
+                                        />
                                     }
                                 </View>
 

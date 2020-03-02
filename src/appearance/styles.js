@@ -12,6 +12,18 @@ export const Badge = {
     marginRight: 10 
 }
 
+export const SmallBadge = { 
+    fontFamily: 'montserrat-medium',
+    fontSize: 11,
+    color: '#DDE5E9',
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+    borderRadius: 13,
+    borderColor: '#DDE5E9',
+    borderWidth: 1,
+    marginRight: 10 
+}
+
 export const SubTitle = (width) => {
     return {
         fontSize: width * 0.042,

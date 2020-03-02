@@ -57,7 +57,6 @@ class TabSpending extends Reflux.Component {
     }
 
     navigateToSingle(id, _title) {
-        console.log('ola')
         const { navigate } = this.props.navigation
         navigate('ShoppingListSingle', {title: _title, listId: id})
     }
