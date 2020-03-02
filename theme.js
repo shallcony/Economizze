@@ -1,11 +1,11 @@
 export const colors = {
-    title: '#3C5E68',
-    white: '#FFF',
-    gray: '#DCE0E9',
-    caption: '#BCCCD4',
-    active: '#3CF1AD',
-    secundary: '#839CA2'
-};
+  title: '#3C5E68',
+  white: '#FFF',
+  gray: '#DCE0E9',
+  caption: '#BCCCD4',
+  active: '#3CF1AD',
+  secundary: '#839CA2'
+}
   
 export const sizes = {
   base: 16,
@@ -15,4 +15,4 @@ export const sizes = {
   title: 24,
   border: 16,
   radius: 12,
-};
+}

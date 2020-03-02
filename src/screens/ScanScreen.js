@@ -6,6 +6,9 @@ import { withNavigation } from 'react-navigation'
 import { Camera } from 'expo-camera';
 import Reflux from 'reflux'
 import { Host } from '../../Host'
+import { getEstablishments } from '../services/Establishments'
+import { EstablishmentActions } from '../stores/EcoActions'
+import UserStore from '../stores/UserStore'
 
 class ScanScreen extends Reflux.Component {
 
@@ -19,6 +22,7 @@ class ScanScreen extends Reflux.Component {
     }
     this.handleBarCodeScanned = this.handleBarCodeScanned.bind(this)
     this.useEffect = this.useEffect.bind(this)
+    this.store = UserStore
   }
 
   async componentDidMount() {
@@ -45,15 +49,21 @@ class ScanScreen extends Reflux.Component {
     if( result.data == undefined || result.data == '' || qrCode == undefined ) {
       Alert.alert('Ora, Ora...', 'Este QRCode não está nos informando nada. Isto é mesmo uma nota fiscal?')
     }else {
-      fetch(`${Host}scrapper/${qrCode}`, {
+      await fetch(`${Host}scrapper/${qrCode}`, {
         method: 'POST',
       })
       .then(result => result.json())
-      .then(json => {
-        this._backHome()
-      }).catch(err => {
+      .catch(err => {
         Alert.alert('Ops! Algo errado por aqui!', 'Não conseguimos ler as informações contidas no seu QRCode.')
       })
+      let e = await getEstablishments(this.state.accessToken, {
+        meters: 10000,
+          latitude: this.state.location.latitude,
+          longitude: this.state.location.longitude
+      })
+      console.log(e)
+      EstablishmentActions.loadAction(e)
+      this._backHome()
     }
     
   }

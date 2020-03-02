@@ -8,7 +8,7 @@ import * as theme from '../../theme';
 const { height, width } = Dimensions.get('window');
 
 // create a component
-class EcoListItem extends Component {
+export default class EcoListItem extends Component {
 
     constructor() {
         super();
@@ -49,12 +49,7 @@ class EcoListItem extends Component {
                     </View>
                 </TouchableOpacity>
 
-                {this.state.show ? (
-                    <Animated.View style={{ position: 'absolute', alignSelf: 'flex-end', marginTop: 40, alignContent: 'flex-start', paddingVertical: 4, minWidth: 120, backgroundColor: '#ffffff', elevation: 2, borderRadius: 5, alignItems: 'center', opacity: this.state.show ? fadeAnim : 0 }}>
-                        <Text style={{ fontFamily: 'montserrat-medium', color: theme.colors.title, padding: 3 }}>Excluir</Text>
-                        <Text style={{ fontFamily: 'montserrat-medium', color: theme.colors.title, padding: 3 }}>Editar</Text>
-                    </Animated.View>
-                ) : null}
+                
                 <TouchableOpacity activeOpacity={0.85} style={{ flexDirection: 'row', backgroundColor: "#FFFFFF", width: width - 30, height: width * 0.14, alignItems: 'center', borderRadius: 5, marginBottom: 12, borderWidth: 1, borderColor: '#F5F5F5' }} onPress={this.props.onPress}>
                     <LinearGradient
                         colors={['#A890D3', '#F8C0EA',]}
@@ -111,6 +106,3 @@ const styles = StyleSheet.create({
         zIndex: 1,
     }
 });
-
-//make this component available to the app
-export default EcoListItem;

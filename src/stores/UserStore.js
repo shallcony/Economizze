@@ -1,5 +1,5 @@
 import { Store } from 'reflux'
-import { UserActions } from '../stores/EcoActions'
+import { UserActions } from './EcoActions'
 
 export default class UserStore extends Store {
 
@@ -12,6 +12,7 @@ export default class UserStore extends Store {
             humanLocation: ''
         }
         this.listenables = UserActions;
+        this.getAccessToken = this.getAccessToken.bind(this)
     }
 
     onLoginAction(user, accessToken) {
@@ -26,6 +27,10 @@ export default class UserStore extends Store {
             humanLocation: humanLocation,
             location: location
         })
+    }
+
+    getAccessToken() {
+        return this.state.accessToken
     }
 
 }

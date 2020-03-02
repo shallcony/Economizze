@@ -149,7 +149,7 @@ export default class LoginScreen extends Reflux.Component {
   }
 
   navigateToHome(loginResult) {
-    const token = loginResult.accessToken
+    const token = loginResult.access_token
     const user = loginResult.data
     UserActions.loginAction(user, token)
     const { navigate } = this.props.navigation

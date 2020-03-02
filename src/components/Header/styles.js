@@ -4,8 +4,9 @@ import * as theme from '../../../theme';
 
 export const HeaderContainer = styled.View`
     flex: 1;
-    margin-top: ${getStatusBarHeight};
+    margin-top: ${getStatusBarHeight??25.33};
     top: 20px;
+    left: 20px;
     position: absolute;
     z-index: 5;
 `;
