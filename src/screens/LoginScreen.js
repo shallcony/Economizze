@@ -3,7 +3,6 @@ import { AppLoading } from 'expo';
 import * as Font from 'expo-font';
 import { StyleSheet, View, Text, Alert, Dimensions, Platform } from 'react-native'
 import EcoButton from '../components/EcoButton';
-import EcoLoadingButton from '../components/EcoLoadingButton';
 import EcoInputPassword from '../components/EcoInputPassword';
 import BackButton from '../components/BackButton';
 import * as theme from '../../theme';
@@ -13,7 +12,6 @@ import UserStore from '../stores/UserStore'
 import { UserActions } from '../stores/EcoActions'
 import { Host, FacebookID, Header } from '../../Host'
 import * as Facebook from 'expo-facebook';
-import AnimateLoadingButton from 'react-native-animate-loading-button';
 
 const { width, height } = Dimensions.get('window');
 
@@ -41,7 +39,6 @@ export default class LoginScreen extends Reflux.Component {
 
   _loginError(err) {
       Alert.alert('Ops! Houve um problema no login', err.message)
-      this.loadingButton.showLoading(false);
       this.setState({
         loading: false,
         facebookText: 'Entrar com o Facebook'
@@ -120,12 +117,12 @@ export default class LoginScreen extends Reflux.Component {
         'Precisamos do seu login e senha para acessar sua conta.'
       )
     } else {
-      this.loadingButton.showLoading(true);
       const user = {
         email: this.state.email,
         password: this.state.password
       }
       this.setState({
+        loginText: 'Entrando...',
         loading: true
       })
       fetch(`${Host}auth/login`, {
@@ -135,7 +132,6 @@ export default class LoginScreen extends Reflux.Component {
       }).then(response => response.json()).then(json => {
         if(json.statusCode == 401) {
           Alert.alert('Login ou senha incorretos', 'Verifique se as informações digitadas estão corretas e tente novamente')
-          this.loadingButton.showLoading(false);
           this.setState({
             loginText: 'Entrar',
             loading: false
@@ -191,24 +187,10 @@ export default class LoginScreen extends Reflux.Component {
           <Text style={styles.ForgotPass} onPress={this.navigateToForgotPass}>Esqueceu sua senha?</Text>
 
           <View style={{ alignSelf: 'center', marginTop: 20 }}>
-            <EcoButton text={this.state.loginText} onPress={this._login}/>
+            <EcoButton disabled={this.state.loading} text={this.state.loginText} onPress={this._login}/>
           </View>
           <View style={{ alignSelf: 'center', marginTop: 5 }}>
             <EcoButton text={this.state.facebookText} disabled={this.state.loading} onPress={this._facebookLogin}/>
-          </View>
-
-          <View style={{ alignSelf: 'center', marginTop: 5 }}>
-            <AnimateLoadingButton
-              ref={c => (this.loadingButton = c)}
-              width={width - 40}
-              height={50}
-              title="BUTTON"
-              titleFontSize={16}
-              titleColor="rgb(255,255,255)"
-              backgroundColor="rgb(29,18,121)"
-              borderRadius={6}
-              onPress={this._login}
-            />
           </View>
 
           <View style={{ flex: 1, justifyContent: 'flex-end', width: width - 40, alignSelf: 'center', bottom: 15 }}>
