@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, ScrollView, View, Text, Alert, Dimensions, Platform } from 'react-native';
+import { StyleSheet, ScrollView, View, Text, Alert, Dimensions, Platform, Picker } from 'react-native';
 import { CheckBox } from 'native-base'
 import * as theme from '../../theme';
 import EcoButton from '../components/EcoButton';
@@ -33,7 +33,8 @@ export default class RegistryScreen extends Reflux.Component {
       textSignUp: 'Criar conta',
       date: startDate,
       picker: false,
-      loading: false
+      loading: false,
+      gender: ''
     };
     this.submit = this.submit.bind(this);
     this.validate = this.validate.bind(this);
@@ -72,7 +73,8 @@ export default class RegistryScreen extends Reflux.Component {
   }
 
   validate() {
-    if (this.state.email == '' || this.state.name == '' || this.state.c_password == '' || this.state.password == '') {
+    if (this.state.email == '' || this.state.name == '' || this.state.c_password == '' || this.state.password == ''
+        || this.state.gender == ''  || this.state.birth_date == '') {
       Alert.alert('Ops!', 'Você precisa preencher todo o formulário para criar uma conta', [{ text: 'OK' }])
     } else {
       if (this.state.password !== this.state.c_password) {
@@ -99,7 +101,8 @@ export default class RegistryScreen extends Reflux.Component {
           name: this.state.name,
           email: this.state.email,
           password: this.state.password,
-          birth_date: this.state.birth_date
+          birth_date: this.state.birth_date,
+          gender: this.state.gender
         })
       })
       .then((response) => response.json())
@@ -123,7 +126,6 @@ export default class RegistryScreen extends Reflux.Component {
               })
             }).then(r => r.json())
             .then(token => {
-              console.log(token)
               const accessToken = token.accessToken
               const user = token.data
               UserActions.loginAction(user, accessToken)
@@ -146,7 +148,7 @@ export default class RegistryScreen extends Reflux.Component {
 
   changeBirthDate(event, date) {
     this.setState({
-      birth_date: moment(date).format('DD/MM/YYYY'),
+      birth_date: moment(date).format('YYYY-MM-DD'),
       picker: false
     })
   }
@@ -175,8 +177,22 @@ export default class RegistryScreen extends Reflux.Component {
               <EcoInput text="Email" autoCapitalize={'none'} textContentType={'emailAddress'} keyboardType={'email-address'} onChangeText={(_email) => this.setState({email: _email})}/>
             </View>
 
+            <View style={{ marginBottom: 10, paddingHorizontal: 15 }}>
+              <Picker
+                selectedValue={this.state.gender}
+                style={{height: 50, width: 200}}
+                onValueChange={(itemValue, itemIndex) =>
+                  this.setState({gender: itemValue})
+                }>
+                <Picker.Item label="Selecione o seu gênero" value="" />
+                <Picker.Item label="Homem" value="male" />
+                <Picker.Item label="Mulher" value="female" />
+                <Picker.Item label="Outro" value="other" />
+              </Picker>
+            </View>
+
             <View style={{ marginBottom: 25, paddingHorizontal: 20 }}>
-              <EcoInput text="Data de nascimento" onTouchStart={this.showPicker} value={this.state.birth_date}/>
+              <EcoInput text="Data de nascimento" onTouchStart={this.showPicker} value={this.state.birth_date == ''? '' : moment(this.state.birth_date).format('DD/MM/YYYY')}/>
             </View>
             {this.state.picker && 
               <DateTimePicker
@@ -206,7 +222,7 @@ export default class RegistryScreen extends Reflux.Component {
                 <EcoButton
                   disabled={this.state.loading}
                   text={this.state.textSignUp}
-                  onPress={this.submit}>
+                  onPress={this.validate}>
                 </EcoButton>
               </View>
               <Text style={styles.SingIn}>Já tem uma conta? <Text style={styles.SingInLink} onPress={this.navigateToLogin}>Entre agora</Text></Text>
