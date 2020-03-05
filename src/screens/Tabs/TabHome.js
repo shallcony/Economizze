@@ -34,11 +34,7 @@ class TabHome extends Reflux.Component {
 
     navigateToScan() {
         const { navigate } = this.props.navigation;
-<<<<<<< HEAD
-        navigate('Scan'); //Uso aquela constante para mandar à página Scan 
-=======
         navigate('Scan'); //Uso aquela constante para mandar à página Registry
->>>>>>> 7323102e4eac7729fc9d88fc0d8784fa966503f6
     }
 
     async componentDidMount() {

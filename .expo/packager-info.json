@@ -1,19 +1,9 @@
 {
   "devToolsPort": 19002,
-<<<<<<< HEAD
   "expoServerPort": 19000,
   "packagerPort": 19001,
-  "packagerPid": 2396,
+  "packagerPid": 20872,
   "expoServerNgrokUrl": "https://xy-m4i.shallcony.economizze.exp.direct",
   "packagerNgrokUrl": "https://packager.xy-m4i.shallcony.economizze.exp.direct",
-  "ngrokPid": 18564
-=======
-  "expoServerPort": null,
-  "packagerPort": null,
-  "packagerPid": null,
-  "expoServerNgrokUrl": null,
-  "packagerNgrokUrl": null,
-  "ngrokPid": null,
-  "webpackServerPort": null
->>>>>>> 7323102e4eac7729fc9d88fc0d8784fa966503f6
+  "ngrokPid": 6404
 }
