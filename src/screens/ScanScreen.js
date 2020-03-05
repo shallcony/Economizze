@@ -39,7 +39,7 @@ class ScanScreen extends Reflux.Component {
     this.setState({
       hasPermission: status === 'granted'
     })
-  } 
+  }
 
   async handleBarCodeScanned(result) {
     this.setState({
@@ -48,6 +48,7 @@ class ScanScreen extends Reflux.Component {
     const qrCode = result.data.split("?p=")[1];
     if( result.data == undefined || result.data == '' || qrCode == undefined ) {
       Alert.alert('Ora, Ora...', 'Este QRCode não está nos informando nada. Isto é mesmo uma nota fiscal?')
+      this.setState({ scanned: false })
     }else {
       await fetch(`${Host}scrapper/${qrCode}`, {
         method: 'POST',
@@ -61,11 +62,10 @@ class ScanScreen extends Reflux.Component {
           latitude: this.state.location.latitude,
           longitude: this.state.location.longitude
       })
-      console.log(e)
       EstablishmentActions.loadAction(e)
       this._backHome()
     }
-    
+
   }
 
   render() {
@@ -89,7 +89,7 @@ class ScanScreen extends Reflux.Component {
         </View>
       )
     }
-    
+
     return (
       <View
         style={{
@@ -104,7 +104,7 @@ class ScanScreen extends Reflux.Component {
           onBarCodeScanned={this.state.scanned ? undefined : this.handleBarCodeScanned}
           style={StyleSheet.absoluteFillObject}
         />
-        
+
           <TouchableOpacity onPress={this._backHome}>
             <View style={{
               flexDirection:'row',
@@ -118,9 +118,9 @@ class ScanScreen extends Reflux.Component {
               }}>
                 Voltar para a tela principal
               </Text>
-            </View>      
+            </View>
           </TouchableOpacity>
-        
+
       </View>
     );
   }

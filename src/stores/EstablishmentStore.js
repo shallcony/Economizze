@@ -7,7 +7,7 @@ export default class EstablishmentStore extends Store {
     constructor() {
         super()
         this.state = {
-            aroundEst: [],
+            aroundEst: null,
             //estComponents: [],
             //loadingEstablishments: true
         }

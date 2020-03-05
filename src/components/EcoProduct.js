@@ -1,6 +1,7 @@
 //import liraries
 import React, { Component } from "react";
 import { View, Text, StyleSheet, Image, TouchableOpacity, Dimensions } from "react-native";
+import Icon from 'react-native-vector-icons/Ionicons';
 import * as theme from '../../theme';
 
 const { width, height } = Dimensions.get('window');
@@ -11,15 +12,14 @@ class EcoProduct extends Component {
         return (
             <TouchableOpacity>
                 <View style={styles.productContainer}>
-                    <View style={{ flex: 2 }}>
-                        <Image source={this.props.imageUri}
-                            style={{ flex: 1, width: null, height: null, resizeMode: 'center' }}
-                        />
-                    </View>
-                    <View style={styles.productInfo}>
-                        <Text style={styles.productTitle}>{this.props.title}</Text>
-                        <Text style={styles.productDescription}>{this.props.description}</Text>
-                    </View>
+                  <View style={styles.productIcon}>
+                    <Icon type="Ionicons" color={theme.colors.active} name="md-pricetag" size={20}/>
+                  </View>
+                  <View style={{flexDirection: 'column'}}>
+                    <Text style={styles.productTitle}>{ this.props.product.name }</Text>
+                    <Text style={styles.productDescription}>R$ { this.props.product.unit_price }/{this.props.product.metric}</Text>
+                    <Text style={styles.productEstablishment}>{ this.props.product.establishment.name }</Text>
+                  </View>
                 </View>
             </TouchableOpacity>
         );
@@ -29,10 +29,17 @@ class EcoProduct extends Component {
 // define your styles
 const styles = StyleSheet.create({
     productContainer: {
-        width: width / 2.5,
-        height: 200, marginLeft: 20,
-        borderRadius: 12,
-        overflow: 'hidden',
+        width: width / 2.4,
+        flex: 1,
+        flexDirection: 'row',
+        paddingHorizontal: 7
+    },
+    productEstablishment: {
+        color: '#B6B6B6',
+        fontSize: 10
+    },
+    productIcon: {
+      width: 20
     },
     productInfo: {
         flex: 1,
@@ -40,13 +47,15 @@ const styles = StyleSheet.create({
         paddingTop: 10
     },
     productTitle: {
+        flex: 1,
+        flexWrap: 'wrap',
         fontFamily: 'montserrat-bold',
         color: theme.colors.title,
-        fontSize: 14
+        fontSize: 11
     },
     productDescription: {
         marginTop: 2,
-        color: '#B6B6B6',
+        color: theme.colors.active,
         fontFamily: 'montserrat-regular',
         fontSize: 14
     }

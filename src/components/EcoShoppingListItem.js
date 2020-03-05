@@ -22,12 +22,13 @@ export default class EcoShoppingListItem extends Reflux.Component {
     }
 
     componentDidMount() {
-        fetch(`${Host}products/better-price/${this.props.item.name}`, {
+        const location = this.state.user.last_location
+        fetch(`${Host}products/better-price/?name=${this.props.item.name}&latitude=${location[1]}&longitude=${location[0]}`, {
             headers: {
                 Accept: 'application/json',
                 'Content-Type': 'application/json',
                 'Authorization': `Bearer ${this.state.accessToken}`
-            }
+            },
         })
         .then(r => r.json())
         .then(_products => {
@@ -63,11 +64,11 @@ export default class EcoShoppingListItem extends Reflux.Component {
                     <View style={styles.listItem}>
                         <View style={{marginRight: 9, paddingVertical: 10, width: 20}}>
                             {
-                                this.state.loading ? <ActivityIndicator color={theme.colors.active} size="small" /> : 
+                                this.state.loading ? <ActivityIndicator color={theme.colors.active} size="small" /> :
                                 <Icon color={theme.colors.gray} name="md-pricetag" size={ width * 0.06 }/>
                             }
                         </View>
-                        <View>   
+                        <View>
                             <Text style={styles.listItemTitle}>
                                 {this.props.item.name}
                             </Text>
@@ -78,15 +79,16 @@ export default class EcoShoppingListItem extends Reflux.Component {
                                     </Text>
                                 :
                                     <View>
-                                        <FlatList  
+                                        <FlatList
                                             horizontal={true}
+                                            showsHorizontalScrollIndicator={false}
                                             data={this.state.products}
                                             renderItem={
                                                 ({item}) => <View style={{flexDirection: 'row'}}>
-                                                                
+
                                                                 <Text style={SmallBadge}>
                                                                     { item.establishment? `${item.establishment.name.split(' ')[0]} `:'?'}
-                                                                    R$ {item.unit_price}
+                                                                    R$ {item.unit_price}/{item.metric}
                                                                 </Text>
                                                             </View>
                                             }
@@ -94,9 +96,9 @@ export default class EcoShoppingListItem extends Reflux.Component {
                                         />
                                     </View>
                             }
-                            
+
                         </View>
-                    </View>                                    
+                    </View>
                 </View>
             </TouchableOpacity>
         )
@@ -106,7 +108,7 @@ export default class EcoShoppingListItem extends Reflux.Component {
 
 const styles = StyleSheet.create({
     listItemOptions: {
-        color: theme.colors.caption, 
+        color: theme.colors.caption,
         fontFamily: 'montserrat-regular',
         fontSize: 12
     },
