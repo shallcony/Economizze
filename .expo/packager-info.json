@@ -2,8 +2,9 @@
   "devToolsPort": 19002,
   "expoServerPort": 19000,
   "packagerPort": 19001,
-  "packagerPid": 20872,
-  "expoServerNgrokUrl": "https://xy-m4i.shallcony.economizze.exp.direct",
-  "packagerNgrokUrl": "https://packager.xy-m4i.shallcony.economizze.exp.direct",
-  "ngrokPid": 6404
+  "packagerPid": 14624,
+  "expoServerNgrokUrl": "https://w9-z36.shallcony.economizze.exp.direct",
+  "packagerNgrokUrl": "https://packager.w9-z36.shallcony.economizze.exp.direct",
+  "ngrokPid": 17724,
+  "webpackServerPort": null
 }

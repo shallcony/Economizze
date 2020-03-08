@@ -12,7 +12,7 @@ export default class EcoIconButton extends React.Component {
 		return (
 			<TouchableOpacity onPress={this.props.onPress}>
 				<LinearGradient
-					colors={['#38F8D2', '#42E97B',]}
+					colors={['#38F8D2', '#6DFF9F',]}
 					start={[1, 0]}
 					end={[0.2, 0]}
 					style={styles.button}>
@@ -53,7 +53,7 @@ const styles = StyleSheet.create({
 		color: '#FFFFFF',
 		fontSize: 15,
 		color: '#FFFFFF',
-		fontFamily: 'montserrat-semibold',
+		fontFamily: 'spartan-semibold',
 		textAlign: 'center',
 		marginLeft: 35,
 	}

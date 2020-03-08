@@ -1,3 +1,4 @@
+
 import React from "react";
 import { AppLoading } from 'expo';
 import * as Font from 'expo-font';
@@ -44,7 +45,6 @@ class TabHome extends Reflux.Component {
             'montserrat-semibold': require('../../assets/fonts/Montserrat-SemiBold.ttf'),
             'montserrat-bold': require('../../assets/fonts/Montserrat-Bold.ttf'),
         });
-
         this.setState({ fontLoaded: true });
         this.startHeaderHeight = 80
         if (Platform.OS == 'android') {
@@ -59,26 +59,49 @@ class TabHome extends Reflux.Component {
                 longitude: this.state.location.longitude
             })
             .then(result => result.json())
-            .then(establishments => {this.populateEstablishments(establishments)})
+            .then(establishments => {
+              this.populateEstablishments(establishments)
+              this.populateRecentsProducts(this.state.location.latitude, this.state.location.longitude)
+            })
             .catch(err => console.log(err))
         })
         .catch(async (err) => {
           if( this.state.user.last_location ) {
             await getEstablishments(this.state.accessToken, {
                 meters: this.state.user.max_distance ?? 10000,
-                latitude: this.state.last_location[1],
-                longitude: this.state.last_location[1]
+                latitude: this.state.user.last_location[1],
+                longitude: this.state.user.last_location[0]
             })
             .then(result => result.json())
-            .then(establishments => {this.populateEstablishments(establishments)})
+            .then(establishments => {
+              this.populateEstablishments(establishments)
+              this.populateRecentsProducts(this.state.user.last_location[1], this.state.user.last_location[0])
+            })
             .catch(err => console.log(err))
           }
         })
-        console.log(this.state.accessToken)
+    }
+
+    async populateRecentsProducts(latitude, longitude) {
+        fetch(`${Host}products/recents/?meters=${this.state.user.max_distance}&latitude=${latitude}&longitude=${longitude}`, {
+          headers: {
+            Accept: 'application/json',
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${this.state.accessToken}`
+          }
+        })
+        .then(p => p.json())
+        .then(products => {
+          console.log(JSON.stringify(products))
+          this.setState({ products: products })
+        })
+        .catch(err => {
+          console.log(err)
+          this.setState({ products: [] })
+        })
     }
 
     populateEstablishments(establishments) {
-      console.log(establishments)
       EstablishmentActions.loadAction(establishments)
       ShoppingListActions.loadLists(this.state.accessToken)
     }
@@ -139,6 +162,9 @@ class TabHome extends Reflux.Component {
                                             horizontal={true}
                                             data={this.state.aroundEst}
                                             showsHorizontalScrollIndicator={false}
+                                            ItemSeparatorComponent={
+                                                () => <View style={{ width: 7 }}/>
+                                            }
                                             renderItem={({item}) => (
                                                 <EcoCard
                                                     cardImage={{ uri: item.logo ?? "https://images.pexels.com/photos/1260305/pexels-photo-1260305.jpeg?auto=compress&cs=tinysrgb&h=750&w=1260" }}
@@ -148,7 +174,7 @@ class TabHome extends Reflux.Component {
                                             )}
                                             keyExtractor={item => item._id}
                                             ListEmptyComponent={()=>
-                                                (<View>
+                                                (<View style={{width: width}}>
                                                     <Text style={{ color: '#BCCCD4', marginBottom: 2, fontSize: 12, fontFamily: 'montserrat-regular' }}>
                                                         Que pena, não encontramos nenhum estabelecimento próximo a você.
                                                     </Text>
@@ -163,25 +189,44 @@ class TabHome extends Reflux.Component {
                                     }
                                 </View>
 
-                                <View style={{ marginTop: 60 }}>
-                                    <Text style={{ fontSize: width * 0.042, fontFamily: 'montserrat-semibold', paddingHorizontal: 20, color: theme.colors.title }}>Produtos com melhores preços</Text>
-                                    <ScrollView style={{ marginTop: 10 }} horizontal={true} showsHorizontalScrollIndicator={false}>
-                                        <EcoProduct
-                                            imageUri={{ uri: 'https://www.tiojoao.com.br/img/linhas/linha-7-graos.png' }}
-                                            title="Arroz tio joão"
-                                            description="Arroz Integral Tio João 500g"
-                                        />
-                                        <EcoProduct
-                                            imageUri={{ uri: 'http://www.slcalimentos.com.br/public/upload/products/591b44f024259SITE-PACK-NAMORADO-PRETO.png' }}
-                                            title="Feijão namorado"
-                                            description="Feijão Preto Namorado T1, 1kg"
-                                        />
-                                        <EcoProduct
-                                            imageUri={{ uri: 'https://matecouro.com.br/wp-content/themes/mate-couro/assets/img/home-img-sabores.png' }}
-                                            title="Refrigerante Mate Ouro"
-                                            description="Refrigerante 2 litros"
-                                        />
-                                    </ScrollView>
+                                <View style={{ marginTop: 60, marginBottom: 60 }}>
+                                    <Text style={{ fontSize: width * 0.042, fontFamily: 'montserrat-semibold', paddingHorizontal: 20, color: theme.colors.title }}>
+                                      Produtos com melhores preços
+                                    </Text>
+                                    {
+                                      /*<ScrollView style={{ marginTop: 10 }} horizontal={true} showsHorizontalScrollIndicator={false}>
+                                          <EcoProduct
+                                              imageUri={{ uri: 'https://www.tiojoao.com.br/img/linhas/linha-7-graos.png' }}
+                                              title="Arroz tio joão"
+                                              description="Arroz Integral Tio João 500g"
+                                          />
+                                          <EcoProduct
+                                              imageUri={{ uri: 'http://www.slcalimentos.com.br/public/upload/products/591b44f024259SITE-PACK-NAMORADO-PRETO.png' }}
+                                              title="Feijão namorado"
+                                              description="Feijão Preto Namorado T1, 1kg"
+                                          />
+                                          <EcoProduct
+                                              imageUri={{ uri: 'https://matecouro.com.br/wp-content/themes/mate-couro/assets/img/home-img-sabores.png' }}
+                                              title="Refrigerante Mate Ouro"
+                                              description="Refrigerante 2 litros"
+                                          />
+                                        </ScrollView>*/
+                                    }
+                                    {
+                                      this.state.products == null ?
+                                      <ActivityIndicator size="large" color={theme.colors.active} style={{marginTop: 25}} />
+                                        :
+                                      <FlatList
+                                        style={{ marginTop: 20 }}
+                                        horizontal={true}
+                                        showsHorizontalScrollIndicator={false}
+                                        data={ this.state.products }
+                                        renderItem={
+                                          ({item}) => <EcoProduct product={item} />
+                                        }
+                                        keyExtractor={item => item._id}
+                                      />
+                                    }
                                 </View>
 
                             </View>

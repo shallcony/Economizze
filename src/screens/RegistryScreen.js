@@ -1,6 +1,6 @@
 import React from 'react';
-import { StyleSheet, ScrollView, View, Text, Alert, Dimensions, Platform, Picker } from 'react-native';
-import { CheckBox } from 'native-base'
+import { StyleSheet, ScrollView, View, Text, Alert, Dimensions, Platform, } from 'react-native';
+import { CheckBox, Picker, Item, Icon } from 'native-base'
 import * as theme from '../../theme';
 import EcoButton from '../components/EcoButton';
 import BackButton from '../components/BackButton';
@@ -39,17 +39,18 @@ export default class RegistryScreen extends Reflux.Component {
     this.submit = this.submit.bind(this);
     this.validate = this.validate.bind(this);
     this.navigateToLogin = this.navigateToLogin.bind(this);
-    this.navigateToPrivacyPolicy = this.navigateToPrivacyPolicy.bind(this);
+    this.navigateToTerms = this.navigateToTerms.bind(this);
     this.showPicker = this.showPicker.bind(this)
     this.changeBirthDate = this.changeBirthDate.bind(this)
   }
 
   async componentDidMount() {
     await Font.loadAsync({
-      'montserrat-regular': require('../assets/fonts/Montserrat-Regular.ttf'),
-      'montserrat-medium': require('../assets/fonts/Montserrat-Medium.ttf'),
-      'montserrat-semibold': require('../assets/fonts/Montserrat-SemiBold.ttf'),
-      'montserrat-bold': require('../assets/fonts/Montserrat-Bold.ttf'),
+      'spartan-regular': require('../assets/fonts/Spartan-Regular.ttf'),
+      'spartan-medium': require('../assets/fonts/Spartan-Medium.ttf'),
+      'spartan-semibold': require('../assets/fonts/Spartan-SemiBold.ttf'),
+      'spartan-bold': require('../assets/fonts/Spartan-Bold.ttf'),
+      'spartan-extrabold': require('../assets/fonts/Spartan-ExtraBold.ttf'),
     });
 
     this.setState({ fontLoaded: true });
@@ -62,9 +63,9 @@ export default class RegistryScreen extends Reflux.Component {
     headerLeft: () => <BackButton color={theme.colors.title} onPress={() => navigation.goBack(null)} />
   });
 
-  navigateToPrivacyPolicy() {
+  navigateToTerms() {
     const { navigate } = this.props.navigation;
-    navigate('PrivacyPolicy'); //Uso aquela constante para mandar à página Forgot Password 
+    navigate('Terms'); //Uso aquela constante para mandar à página Forgot Password 
   }
 
   navigateToLogin() {
@@ -163,24 +164,25 @@ export default class RegistryScreen extends Reflux.Component {
     if (this.state.fontLoaded) {
       return (
         <View style={styles.container}>
-          <ScrollView>
+          <ScrollView showsVerticalScrollIndicator={false}>
             <View style={styles.pageTittle}>
               <Text style={styles.title}>Cadastre-se</Text>
               <Text style={styles.title}>para <Text style={[styles.title, { color: theme.colors.active }]}>continuar</Text></Text>
-              <Text style={styles.description}>Crie uma conta para economizar</Text>
+              <Text style={[styles.description, styles.padding]}>Crie uma conta para economizar</Text>
             </View>
-            <View style={{ marginBottom: 25, paddingHorizontal: 20, }}>
+            <View>
+            <View style={styles.padding}>
               <EcoInput text="Nome" onChangeText={(_name) => this.setState({name: _name})}/>
             </View>
 
-            <View style={{ marginBottom: 25, paddingHorizontal: 20 }}>
+            <View style={styles.padding}>
               <EcoInput text="Email" autoCapitalize={'none'} textContentType={'emailAddress'} keyboardType={'email-address'} onChangeText={(_email) => this.setState({email: _email})}/>
             </View>
 
-            <View style={{ marginBottom: 10, paddingHorizontal: 15 }}>
-              <Picker
+            <View style={{  }}>
+              {/*<Picker
                 selectedValue={this.state.gender}
-                style={{height: 50, width: 200}}
+                style={{height: 40, width: 200}}
                 onValueChange={(itemValue, itemIndex) =>
                   this.setState({gender: itemValue})
                 }>
@@ -188,10 +190,26 @@ export default class RegistryScreen extends Reflux.Component {
                 <Picker.Item label="Homem" value="male" />
                 <Picker.Item label="Mulher" value="female" />
                 <Picker.Item label="Outro" value="other" />
+              </Picker>*/}
+              <Item style={styles.padding} picker>
+              <Picker
+                mode="dialog"
+                placeholderStyle={{ color: "#fff" }}
+                iosIcon={<Icon name="arrow-down" />}
+                style={{ color: theme.colors.caption, fontFamily: 'spartan-bold', }}
+                selectedValue={this.state.gender}
+                onValueChange={(itemValue, itemIndex) =>
+                  this.setState({gender: itemValue})}
+              >
+                <Picker.Item label="Selecione o seu gênero" value="" />
+                <Picker.Item color={theme.colors.title} label="Masculino" value="male" />
+                <Picker.Item color={theme.colors.title} label="Feminino" value="female" />
+                <Picker.Item color={theme.colors.title} label="Outro" value="other" />
               </Picker>
+              </Item>
             </View>
 
-            <View style={{ marginBottom: 25, paddingHorizontal: 20 }}>
+            <View style={styles.padding}>
               <EcoInput text="Data de nascimento" onTouchStart={this.showPicker} value={this.state.birth_date == ''? '' : moment(this.state.birth_date).format('DD/MM/YYYY')}/>
             </View>
             {this.state.picker && 
@@ -204,20 +222,20 @@ export default class RegistryScreen extends Reflux.Component {
                 onChange={this.changeBirthDate}
               />}
             
-            <View style={{ marginBottom: 25, paddingHorizontal: 20 }}>
+            <View style={styles.padding}>
               <EcoInputPassword secureTextEntry={true} text="Senha" onChangeText={(_password) => this.setState({password: _password})}/>
             </View>
 
-            <View style={{ paddingHorizontal: 20, marginBottom: 20 }}>
+            <View>
               <EcoInputPassword secureTextEntry={true} text="Confirmar senha" onChangeText={(_password) => this.setState({c_password: _password})}/>
             </View>
 
-            <View style={{ flexDirection: 'row', paddingHorizontal: 10, marginTop: 15, }}>
+            <View style={{ flexDirection: 'row', marginTop: 25, }}>
               <CheckBox style={{ borderRadius: 4 }} color={theme.colors.caption} checked={false} />
-              <Text style={{ fontFamily: 'montserrat-regular', marginLeft: 20, color: theme.colors.caption }}>Li e aceito os <Text style={{ color: theme.colors.caption, textDecorationLine: 'underline' }} onPress={this.navigateToPrivacyPolicy} >Termos</Text> & <Text style={{ color: theme.colors.caption, textDecorationLine: 'underline' }} onPress={this.navigateToPrivacyPolicy}>Condições</Text></Text>
+              <Text style={{ fontFamily: 'spartan-regular', marginLeft: 20, color: theme.colors.caption }}>Li e aceito os <Text style={{ color: theme.colors.caption, textDecorationLine: 'underline' }} onPress={this.navigateToTerms} >Termos</Text> & <Text style={{ color: theme.colors.caption, textDecorationLine: 'underline' }} onPress={this.navigateToPrivacyPolicy}>Condições</Text></Text>
             </View>
-
-            <View style={{ flex: 1, justifyContent: 'flex-end', width: width - 40, alignSelf: 'center', marginTop: 40}}>
+            </View>
+            <View style={styles.button}>
               <View style={{ marginBottom: 20 }}>
                 <EcoButton
                   disabled={this.state.loading}
@@ -225,7 +243,7 @@ export default class RegistryScreen extends Reflux.Component {
                   onPress={this.validate}>
                 </EcoButton>
               </View>
-              <Text style={styles.SingIn}>Já tem uma conta? <Text style={styles.SingInLink} onPress={this.navigateToLogin}>Entre agora</Text></Text>
+              <Text style={styles.singInTxt}>Já tem uma conta? <Text style={styles.singInLink} onPress={this.navigateToLogin}>Entre agora</Text></Text>
             </View>
           </ScrollView>
         </View>
@@ -242,42 +260,57 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#FFFFFF',
+    paddingHorizontal: theme.sizes.padding,
     alignContent: 'center',
   },
+
+  padding: {
+    marginBottom: 25
+  },
+  
   pageTittle: {
     color: '#3C5E68',
     fontWeight: 'bold',
-    marginTop: Platform.OS === 'ios' ? 60 : 65,
-    padding: 20,
+    marginTop: Platform.OS === 'ios' ? 60 : 80,
     backgroundColor: 'transparent'
   },
 
   title: {
     fontSize: width * 0.090,
     color: theme.colors.title,
-    fontFamily: 'montserrat-bold',
+    fontFamily: 'spartan-extrabold',
   },
 
   description: {
     color: theme.colors.caption,
     fontSize: 16,
-    fontFamily: 'montserrat-regular',
-    marginTop: 5
+    fontFamily: 'spartan-medium',
+    marginTop: 10
   },
+
   ForgotPass: {
     textAlign: "right",
     fontSize: 12,
     color: '#B6B6B6',
     marginBottom: 20,
   },
-  SingIn: {
+
+  button: {
+    flex: 1,
+    justifyContent: 'flex-end',
+    bottom: 15, alignSelf: 'center',
+    marginTop: 60
+  },
+
+  singInTxt: {
     color: theme.colors.caption,
     alignSelf: 'center',
     fontSize: 13,
-    fontFamily: 'montserrat-regular'
+    fontFamily: 'spartan-regular'
   },
-  SingInLink: {
+
+  singInLink: {
     color: theme.colors.active,
-    fontFamily: 'montserrat-medium'
+    fontFamily: 'spartan-medium'
   },
 });

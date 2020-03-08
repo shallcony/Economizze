@@ -11,6 +11,7 @@ import EstablishmentScreen from './src/screens/EstablishmentScreen';
 import DetectFoodScreen from './src/screens/DetectFoodScreen'
 import SearchResult from './src/screens/SearchResult'
 import ShoppingListScreen from './src/screens/ShoppingListScreen';
+import TermsScreen from './src/screens/TermsScreen';
 
 const Routes = createStackNavigator(
     {
@@ -24,6 +25,9 @@ const Routes = createStackNavigator(
             }
         },
         Splash: {
+            navigationOptions: {
+                headerShown: false
+            },
             screen: SplashScreen
         },
         Login: {
@@ -58,6 +62,9 @@ const Routes = createStackNavigator(
                 headerShown: false
             },
             screen: ShoppingListScreen
+        },
+        Terms: {
+            screen: TermsScreen
         }
     },
     {

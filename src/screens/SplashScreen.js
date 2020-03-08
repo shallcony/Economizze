@@ -3,7 +3,6 @@ import { AppLoading } from 'expo';
 import * as Font from 'expo-font';
 import { StyleSheet, View, Text, Dimensions, Image, ImageBackground } from 'react-native';
 import * as theme from '../../theme';
-import LottieView from "lottie-react-native";
 import EcoIconButton from '../components/EcoIconButton'
 
 const { width, height } = Dimensions.get('window');
@@ -12,18 +11,15 @@ class SplashScreen extends Component {
 
   async componentDidMount() {
     await Font.loadAsync({
-      'montserrat-regular': require('../assets/fonts/Montserrat-Regular.ttf'),
-      'montserrat-medium': require('../assets/fonts/Montserrat-Medium.ttf'),
-      'montserrat-semibold': require('../assets/fonts/Montserrat-SemiBold.ttf'),
-      'montserrat-bold': require('../assets/fonts/Montserrat-Bold.ttf'),
+      'spartan-regular': require('../assets/fonts/Spartan-Regular.ttf'),
+      'spartan-medium': require('../assets/fonts/Spartan-Medium.ttf'),
+      'spartan-semibold': require('../assets/fonts/Spartan-SemiBold.ttf'),
+      'spartan-bold': require('../assets/fonts/Spartan-Bold.ttf'),
+      'spartan-extrabold': require('../assets/fonts/Spartan-ExtraBold.ttf'),
     });
 
     this.setState({ fontLoaded: true });
   }
-
-  static navigationOptions = {
-    headerShown: false,
-  };
 
   constructor(props) {
     super(props);
@@ -41,20 +37,12 @@ class SplashScreen extends Component {
   render() {
     if (this.state.fontLoaded) {
       return (
-        <View style={{ flex: 1, backgroundColor: "#FFFFFF", }}>
+        <View style={styles.container}>
           <View style={{ flex: 1, justifyContent: 'center', alignItems: "center" }}>
-            <View style={{ width: width, flex: 1, justifyContent: 'flex-start', paddingHorizontal: 20, marginTop: 40 }}>
-              <Text style={{
-                fontSize: width * 0.085, color: theme.colors.title, fontFamily: 'montserrat-bold', alignSelf: 'flex-start'
-              }}>
-                Olá,
-            </Text>
+            <View style={styles.pageTitle}>
+              <Text style={styles.hiTxt}>Olá,</Text>
 
-              <Text style={{
-                fontSize: width * 0.085, color: "#37EBAC", fontFamily: 'montserrat-bold'
-              }}>
-                Bem-Vindo
-            </Text>
+              <Text style={styles.welcomeTxt}>Bem-Vindo</Text>
 
             </View>
 
@@ -73,20 +61,16 @@ class SplashScreen extends Component {
               />
 
 
-              <Text style={{
-                fontFamily: 'montserrat-semibold', fontSize: width * 0.060, marginTop: 20, color: theme.colors.title
-              }}>
-                ECONOMIZZE
-            </Text>
+              <Text style={styles.title}>ECONOMIZZE</Text>
 
-              <Text style={{ color: theme.colors.caption, textAlign: "center", marginTop: 10, fontFamily: 'montserrat-regular', paddingHorizontal: 20, }}>
+              <Text style={styles.descriptionTxt}>
                 Encontre os melhores preços nos supermercados mais próximos de
                 você e economize.
             </Text>
             </View>
           </View>
 
-          <View style={{ bottom: 20, alignSelf: 'center' }}>
+          <View style={{ bottom: 25, alignSelf: 'center' }}>
             <EcoIconButton onPress={this.navigateToLogin} iconType="Ionicons" text="Quero Economizar" iconName='md-arrow-round-forward' iconSize={24} iconColor={theme.colors.active}></EcoIconButton>
           </View>
         </View>
@@ -104,31 +88,53 @@ export default SplashScreen;
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: 'white',
-    padding: 20,
+    backgroundColor: '#FFF',
+    paddingHorizontal: 20,
     alignContent: 'center',
   },
-  welcomeTxt: {
-    color: '#3C5E68',
-    fontSize: 18,
-    textAlign: 'center',
-    marginBottom: 10,
-    fontFamily: 'montserrat-regular'
+
+  pageTitle:{
+    flex: 1, 
+    width: width, 
+    marginTop: 40,
+    paddingHorizontal: 20
   },
+
+  hiTxt: {
+    fontSize: width * 0.085, 
+    color: theme.colors.title, 
+    fontFamily: 'spartan-extrabold', 
+    alignSelf: 'flex-start'
+  },
+
+  welcomeTxt: {
+    fontSize: width * 0.085, 
+    color: "#3CF1AD", 
+    fontFamily: 'spartan-extrabold'
+  },
+
+  title: {
+    fontFamily: 'spartan-bold', 
+    fontSize: 16, 
+    color: theme.colors.title
+  },
+
   descriptionTxt: {
-    color: '#839CA2',
-    fontSize: 16,
     textAlign: 'center',
+    fontSize: 14, 
+    color: theme.colors.caption, 
+    textAlign: "center", 
+    marginTop: 10, 
+    fontFamily: 'spartan-regular',
+    paddingHorizontal: 20 
 
   },
-  logo: {
-    alignSelf: 'center',
-    marginTop: 10,
-  },
+
   bottom: {
     flex: 1,
     justifyContent: 'flex-end',
   },
+
   animationContainer: {
     justifyContent: "center",
     alignItems: "center",

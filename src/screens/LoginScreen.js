@@ -47,10 +47,11 @@ export default class LoginScreen extends Reflux.Component {
 
   async componentDidMount() {
     await Font.loadAsync({
-      'montserrat-regular': require('../assets/fonts/Montserrat-Regular.ttf'),
-      'montserrat-medium': require('../assets/fonts/Montserrat-Medium.ttf'),
-      'montserrat-semibold': require('../assets/fonts/Montserrat-SemiBold.ttf'),
-      'montserrat-bold': require('../assets/fonts/Montserrat-Bold.ttf'),
+      'spartan-regular': require('../assets/fonts/Spartan-Regular.ttf'),
+      'spartan-medium': require('../assets/fonts/Spartan-Medium.ttf'),
+      'spartan-semibold': require('../assets/fonts/Spartan-SemiBold.ttf'),
+      'spartan-bold': require('../assets/fonts/Spartan-Bold.ttf'),
+      'spartan-extrabold': require('../assets/fonts/Spartan-ExtraBold.ttf'),
     });
 
     this.setState({ fontLoaded: true });
@@ -174,27 +175,24 @@ export default class LoginScreen extends Reflux.Component {
           <View style={styles.pageTittle}>
             <Text style={styles.title}>Faça login</Text>
             <Text style={styles.title}>para <Text style={[styles.title, { color: theme.colors.active }]}>continuar</Text></Text>
-            <Text style={styles.description}>Entre para economizar</Text>
+            <Text style={[styles.description, styles.padding]}>Entre para economizar</Text>
           </View>
 
-          <View style={{ marginBottom: height / 20, paddingHorizontal: 20 }}>
+          <View style={styles.padding}>
             <EcoInput text="Email" autoCapitalize={'none'} textContentType={'emailAddress'} keyboardType={'email-address'} onChangeText={(_email) => this.setState({email: _email})} />
           </View>
 
-          <View style={{ paddingHorizontal: 20 }}>
+          <View>
             <EcoInputPassword secureTextEntry={true} text="Senha" onChangeText={(_p) => this.setState({password: _p})} />
           </View>
-          <Text style={styles.ForgotPass} onPress={this.navigateToForgotPass}>Esqueceu sua senha?</Text>
+          <Text style={styles.forgotPass} onPress={this.navigateToForgotPass}>Esqueceu sua senha?</Text>
 
-          <View style={{ alignSelf: 'center', marginTop: 20 }}>
+          <View style={styles.button}>
             <EcoButton disabled={this.state.loading} text={this.state.loginText} onPress={this._login}/>
           </View>
-          <View style={{ alignSelf: 'center', marginTop: 5 }}>
-            <EcoButton text={this.state.facebookText} disabled={this.state.loading} onPress={this._facebookLogin}/>
-          </View>
 
-          <View style={{ flex: 1, justifyContent: 'flex-end', width: width - 40, alignSelf: 'center', bottom: 15 }}>
-            <Text style={styles.SingUp}>Não tem uma conta? <Text style={styles.SingUpLink} onPress={this.navigateToSignUp}>Cadastre-se</Text></Text>
+          <View style={styles.singUp}>
+            <Text style={styles.singUpTxt}>Não tem uma conta? <Text style={styles.singUpLink} onPress={this.navigateToSignUp}>Cadastre-se</Text></Text>
           </View>
         </View>
       );
@@ -210,45 +208,61 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#FFFFFF',
+    paddingHorizontal: theme.sizes.padding,
     alignContent: 'center'
   },
 
+  padding: {
+    marginBottom: 25
+  },
+
   pageTittle: {
-    color: '#3C5E68',
-    fontWeight: 'bold',
-    marginTop: Platform.OS === 'ios' ? 80 : 60,
-    padding: 20
+    color: theme.colors.title,
+    marginTop: Platform.OS === 'ios' ? 80 : 80,
   },
 
   title: {
     fontSize: width * 0.090,
     color: theme.colors.title,
-    fontFamily: 'montserrat-bold',
+    fontFamily: 'spartan-extrabold',
+
   },
 
   description: {
     color: theme.colors.caption,
-    fontSize: 14,
-    marginTop: 5,
-    fontFamily: 'montserrat-regular',
+    fontSize: theme.sizes.base,
+    marginTop: 10,
+    fontFamily: 'spartan-medium',
   },
 
-  ForgotPass: {
+  forgotPass: {
     textAlign: "right",
     fontSize: 13,
-    fontFamily: 'montserrat-regular',
-    color: theme.colors.caption,
     marginTop: 10,
-    paddingHorizontal: 20
-  },
-  SingUp: {
+    fontFamily: 'spartan-regular',
     color: theme.colors.caption,
-    fontFamily: 'montserrat-regular',
+  },
+
+  singUp: {
+    flex: 1, 
+    justifyContent: 'flex-end', 
+    alignSelf: 'center', 
+    bottom: 15
+  },
+
+  button: {
+    marginTop: 40
+  },
+
+  singUpTxt: {
+    color: theme.colors.caption,
+    fontFamily: 'spartan-regular',
     alignSelf: 'center',
     fontSize: 13,
   },
-  SingUpLink: {
+
+  singUpLink: {
     color: theme.colors.active,
-    fontFamily: 'montserrat-medium'
+    fontFamily: 'spartan-medium'
   },
 });

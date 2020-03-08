@@ -4,7 +4,6 @@ import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import Icon from 'react-native-vector-icons/Ionicons';
 import * as theme from '../../theme';
 
-// create a component
 class BackButton extends Component {
 	render() {
 		return (
@@ -15,15 +14,13 @@ class BackButton extends Component {
 	}
 }
 
-// define your styles
 const styles = StyleSheet.create({
 	container: {
 		flex: 1,
 		justifyContent: 'center',
 		alignItems: 'center',
-		backgroundColor: '#2c3e50',
+		backgroundColor: theme.colors.title,
 	},
 });
 
-//make this component available to the app
 export default BackButton;

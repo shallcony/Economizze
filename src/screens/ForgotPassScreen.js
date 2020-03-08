@@ -1,7 +1,7 @@
 import React from 'react';
 import { AppLoading } from 'expo';
 import * as Font from 'expo-font';
-import { StyleSheet, View, Text, Image, Platform, Dimensions } from 'react-native';
+import { StyleSheet, View, Text, Platform, Dimensions } from 'react-native';
 import EcoButton from '../components/EcoButton';
 import BackButton from '../components/BackButton';
 import * as theme from '../../theme';
@@ -21,10 +21,11 @@ export default class ForgotPassScreen extends React.Component {
 
   async componentDidMount() {
     await Font.loadAsync({
-      'montserrat-regular': require('../assets/fonts/Montserrat-Regular.ttf'),
-      'montserrat-medium': require('../assets/fonts/Montserrat-Medium.ttf'),
-      'montserrat-semibold': require('../assets/fonts/Montserrat-SemiBold.ttf'),
-      'montserrat-bold': require('../assets/fonts/Montserrat-Bold.ttf'),
+      'spartan-regular': require('../assets/fonts/Spartan-Regular.ttf'),
+      'spartan-medium': require('../assets/fonts/Spartan-Medium.ttf'),
+      'spartan-semibold': require('../assets/fonts/Spartan-SemiBold.ttf'),
+      'spartan-bold': require('../assets/fonts/Spartan-Bold.ttf'),
+      'spartan-extrabold': require('../assets/fonts/Spartan-ExtraBold.ttf'),
     });
 
     this.setState({ fontLoaded: true });
@@ -47,17 +48,17 @@ export default class ForgotPassScreen extends React.Component {
             <Text style={styles.description}>Esqueceu sua senha ?</Text>
           </View>
 
-          <View style={{ marginTop: width / 18, paddingHorizontal: 20 }}>
+          <View style={{ marginTop: width / 18 }}>
             <EcoInput
               text="Email"
             />
           </View>
 
-          <View style={{ flex: 1, justifyContent: 'flex-end', width: width - 40, alignSelf: 'center', bottom: 20 }}>
+          <View style={styles.button}>
             <EcoButton
               text="Redefinir Senha"
-              onPress={this.submit}>
-            </EcoButton>
+              onPress={this.submit}
+            />
           </View>
         </View>
       );
@@ -74,33 +75,32 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: 'white',
     alignContent: 'center',
+    paddingHorizontal: theme.sizes.padding
   },
 
   pageTittle: {
     color: '#3C5E68',
     fontWeight: 'bold',
-    marginTop: Platform.OS === 'ios' ? 80 : 60,
-    padding: 20
+    marginTop: 80,
   },
 
   title: {
     fontSize: width * 0.090,
     color: theme.colors.title,
-    fontFamily: 'montserrat-bold',
+    fontFamily: 'spartan-extrabold',
   },
 
   description: {
     color: theme.colors.caption,
-    fontSize: 16,
+    fontSize: theme.sizes.base,
     marginTop: 10,
-    fontFamily: 'montserrat-regular',
+    fontFamily: 'spartan-medium',
   },
 
-  logo: {
-    alignSelf: 'center',
-    width: 230,
-    marginTop: 60,
-    height: 150,
-    marginBottom: 20,
-  },
+  button: {
+    flex: 1, 
+    justifyContent: 'flex-end', 
+    alignSelf: 'center', 
+    bottom: 25
+  }
 });

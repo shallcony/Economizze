@@ -15,7 +15,7 @@ export const getGeoLocation = async() => {
     const location = await Location.getCurrentPositionAsync({});
     const mapUrl = 'https://maps.googleapis.com/maps/api/geocode/json?address=' + location.coords.latitude + ','
     + location.coords.longitude + '&key=' + googleMapsKey;
-    fetch(mapUrl)
+    await fetch(mapUrl)
     .then((response) => response.json())
     .then(async (geoResult) => {
         const street_number = geoResult.results[0].address_components[0].short_name

@@ -1,6 +1,6 @@
 import { colors } from '../../theme'
 
-export const Badge = { 
+export const Badge = {
     fontFamily: 'montserrat-medium',
     fontSize: 13,
     color: '#DDE5E9',
@@ -9,19 +9,20 @@ export const Badge = {
     borderRadius: 13,
     borderColor: '#DDE5E9',
     borderWidth: 1,
-    marginRight: 10 
+    marginRight: 10
 }
 
-export const SmallBadge = { 
+export const SmallBadge = {
     fontFamily: 'montserrat-medium',
-    fontSize: 11,
+    fontSize: 10,
     color: '#DDE5E9',
-    paddingHorizontal: 8,
+    paddingHorizontal: 7,
     paddingVertical: 3,
     borderRadius: 13,
     borderColor: '#DDE5E9',
     borderWidth: 1,
-    marginRight: 10 
+    marginRight: 10,
+    marginTop: 4
 }
 
 export const SubTitle = (width) => {
@@ -29,7 +30,7 @@ export const SubTitle = (width) => {
         fontSize: width * 0.042,
         fontFamily: 'montserrat-semibold',
         color: colors.title,
-        marginBottom: 10 
+        marginBottom: 10
     }
 }
 
