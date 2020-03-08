@@ -13,7 +13,7 @@ import DialogInput from 'react-native-dialog-input'
 const { width } = Dimensions.get('window')
 
 export default class ShoppingListScreen extends Reflux.Component{
-    
+
     constructor(props) {
         super(props)
         this.addItem = this.addItem.bind(this)
@@ -31,7 +31,7 @@ export default class ShoppingListScreen extends Reflux.Component{
             headers: {
                 Accept: 'application/json',
                 'Content-Type': 'application/json',
-                'Authorization': `Bearer ${this.state.accessToken}`
+                Authorization: `Bearer ${this.state.accessToken}`
             }
         }).then(r => r.json())
         .then(json => {
@@ -58,7 +58,7 @@ export default class ShoppingListScreen extends Reflux.Component{
             headers: {
                 Accept: 'application/json',
                 'Content-Type': 'application/json',
-                'Authorization': `Bearer ${this.state.accessToken}`,
+                Authorization: `Bearer ${this.state.accessToken}`,
             },
             body: JSON.stringify({
                 name: _name,
@@ -115,7 +115,7 @@ export default class ShoppingListScreen extends Reflux.Component{
                     <View>
                         <Icon style={{alignSelf: 'center'}} name="md-add" size={ width * 0.08 } />
                     </View>
-                </TouchableOpacity>                
+                </TouchableOpacity>
             </SafeAreaView>
         )
     }
@@ -136,8 +136,8 @@ const styles = StyleSheet.create({
     },
     floatButton: {
         backgroundColor: theme.colors.active,
-        height: 70, 
-        width: 70, 
+        height: 70,
+        width: 70,
         position: 'absolute',
         left: width - 90,
         bottom: 30,

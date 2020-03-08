@@ -21,13 +21,14 @@ export default class EcoShoppingListItem extends Reflux.Component {
         this.store = UserStore
     }
 
-    componentDidMount() {
+    async componentDidMount() {
         const location = this.state.user.last_location
-        fetch(`${Host}products/better-price/?name=${this.props.item.name}&latitude=${location[1]}&longitude=${location[0]}`, {
+        console.log(this.state.accessToken)
+        await fetch(`${Host}products/better-price/?name=${this.props.item.name}&latitude=${location[1]}&longitude=${location[0]}`, {
             headers: {
                 Accept: 'application/json',
                 'Content-Type': 'application/json',
-                'Authorization': `Bearer ${this.state.accessToken}`
+                Authorization: `Bearer ${this.state.accessToken}`
             },
         })
         .then(r => r.json())
