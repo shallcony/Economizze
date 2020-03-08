@@ -24,14 +24,7 @@ export default class EcoButton extends React.Component {
 						</Text>
 					</View>
 				</LinearGradient>
-				{/*<View style={styles.button}>
-				<View style={{ flex: 1 }}>
-						<Text style={styles.buttonTxt}>
-							{this.props.text}
-						</Text>
-					</View>
-			</View>*/}
-				</TouchableOpacity>
+			</TouchableOpacity>
 		);
 	}
 }
@@ -43,15 +36,15 @@ const styles = StyleSheet.create({
 	button: {
 		width: width - 40,
 		height: width * 0.14,
-		borderRadius: 100,
+		borderRadius: 40,
 		alignItems: 'center',
 		flexDirection: 'row-reverse',
 		backgroundColor: theme.colors.active
 	},
 	buttonTxt: {
-		color: '#FFFFFF',
+		color: '#FFF',
 		fontSize: 15,
-		color: '#FFFFFF',
+		color: '#FFF',
 		fontFamily: 'spartan-semibold',
 		textAlign: 'center',
 	}
