@@ -27,6 +27,7 @@ class TabHome extends Reflux.Component {
         this.navigateToScan = this.navigateToScan.bind(this)
         this.updateLocation = this.updateLocation.bind(this)
         this.populateEstablishments = this.populateEstablishments.bind(this)
+        this.populateRecentsProducts = this.populateRecentsProducts.bind(this)
         this.state = {
             fontLoaded: false
         }
@@ -73,9 +74,9 @@ class TabHome extends Reflux.Component {
                 longitude: this.state.user.last_location[0]
             })
             .then(result => result.json())
-            .then(establishments => {
-              this.populateEstablishments(establishments)
-              this.populateRecentsProducts(this.state.user.last_location[1], this.state.user.last_location[0])
+            .then(async (establishments) => {
+              await this.populateEstablishments(establishments)
+              await this.populateRecentsProducts(this.state.user.last_location[1], this.state.user.last_location[0])
             })
             .catch(err => console.log(err))
           }
@@ -87,7 +88,7 @@ class TabHome extends Reflux.Component {
           headers: {
             Accept: 'application/json',
             'Content-Type': 'application/json',
-            'Authorization': `Bearer ${this.state.accessToken}`
+            Authorization: `Bearer ${this.state.accessToken}`
           }
         })
         .then(p => p.json())
@@ -191,7 +192,7 @@ class TabHome extends Reflux.Component {
 
                                 <View style={{ marginTop: 60, marginBottom: 60 }}>
                                     <Text style={{ fontSize: width * 0.042, fontFamily: 'montserrat-semibold', paddingHorizontal: 20, color: theme.colors.title }}>
-                                      Produtos com melhores preços
+                                      Produtos recentemente atualizados
                                     </Text>
                                     {
                                       /*<ScrollView style={{ marginTop: 10 }} horizontal={true} showsHorizontalScrollIndicator={false}>
