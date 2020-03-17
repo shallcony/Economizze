@@ -8,6 +8,7 @@ import ScanScreen from './src/screens/ScanScreen';
 import HomeScreen from './src/screens/HomeScreen';
 import AccountScreen from './src/screens/AccountScreen';
 import EstablishmentScreen from './src/screens/EstablishmentScreen';
+import ProductScreen from './src/screens/ProductScreen';
 import DetectFoodScreen from './src/screens/DetectFoodScreen'
 import SearchResult from './src/screens/SearchResult'
 import ShoppingListScreen from './src/screens/ShoppingListScreen';
@@ -41,6 +42,18 @@ const Routes = createStackNavigator(
         },
         Account: {
             screen: AccountScreen
+        },
+        Establishment: {
+            navigationOptions: {
+                headerShown: false
+            },
+            screen: EstablishmentScreen
+        },
+        Product: {
+            navigationOptions: {
+                headerShown: false
+            },
+            screen: ProductScreen
         },
         Scan: {
             navigationOptions: {

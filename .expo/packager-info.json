@@ -1,10 +1,10 @@
 {
   "devToolsPort": 19002,
-  "expoServerPort": null,
-  "packagerPort": null,
-  "packagerPid": null,
-  "expoServerNgrokUrl": null,
-  "packagerNgrokUrl": null,
-  "ngrokPid": null,
+  "expoServerPort": 19000,
+  "packagerPort": 19001,
+  "packagerPid": 5512,
+  "expoServerNgrokUrl": "https://w9-z36.shallcony.economizze.exp.direct",
+  "packagerNgrokUrl": "https://packager.w9-z36.shallcony.economizze.exp.direct",
+  "ngrokPid": 13100,
   "webpackServerPort": null
 }
